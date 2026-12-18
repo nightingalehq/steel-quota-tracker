@@ -68,7 +68,7 @@ expression GetTariffMeasures = ```
 			),
 			Result = Table.FromRecords(
 				Rows,
-				type table [commodity_code = text, measure_id = text, order_number = nullable text, measure_type_id = nullable text,
+				type table [commodity_code = nullable text, measure_id = nullable text, order_number = nullable text, measure_type_id = nullable text,
 					measure_type = nullable text, origin_id = nullable text, origin = nullable text,
 					duty = nullable text, vat = nullable logical, valid_from = nullable text],
 				MissingField.UseNull

@@ -24,3 +24,13 @@ def test_model_filters_to_import_measures_and_spec_measure_types():
     for token in ('[attributes][import] = true', '"103"', '"122"', '"552"', '"554"',
                   "[relationships][measure_type][data][id]", "RelativePath"):
         assert token in M
+
+
+def test_tariff_row_type_columns_are_all_nullable():
+    """Table.FromRecords(..., MissingField.UseNull) rejects non-nullable columns."""
+    import re
+
+    body = re.search(r"type table \[(.*?)\],\s*MissingField\.UseNull", M, re.DOTALL).group(1)
+    cols = [c.strip() for c in body.replace("\n", " ").split(",") if c.strip()]
+    assert len(cols) == 10
+    assert [c for c in cols if "nullable" not in c] == []

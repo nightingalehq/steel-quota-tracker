@@ -41,13 +41,12 @@ def _headers(token: str | None) -> dict:
     return h
 
 
-def fetch_quota_pages(code: str, on: date, session, token: str | None = None) -> list[dict]:
-    """All pages of quotas/search for one commodity code on a date."""
+def _fetch_pages(filters: dict, on: date, session, token: str | None) -> list[dict]:
     pages: list[dict] = []
     page = 1
     while True:
         params = {
-            "goods_nomenclature_item_id": code,
+            **filters,
             "day": on.day,
             "month": on.month,
             "year": on.year,
@@ -64,3 +63,13 @@ def fetch_quota_pages(code: str, on: date, session, token: str | None = None) ->
         if page * pg.get("per_page", PER_PAGE) >= pg.get("total_count", 0):
             return pages
         page += 1
+
+
+def fetch_quota_pages(code: str, on: date, session, token: str | None = None) -> list[dict]:
+    """All pages of quotas/search for one commodity code on a date."""
+    return _fetch_pages({"goods_nomenclature_item_id": code}, on, session, token)
+
+
+def fetch_order_pages(order_number: str, on: date, session, token: str | None = None) -> list[dict]:
+    """All pages of quotas/search for one quota order number on a date."""
+    return _fetch_pages({"order_number": order_number}, on, session, token)

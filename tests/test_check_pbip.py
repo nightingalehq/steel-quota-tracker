@@ -1,0 +1,51 @@
+import subprocess
+
+from tests.pbip_tree import S, make_valid, visual, write
+from tools.check_pbip import check
+
+
+def test_valid_tree_has_no_errors(tmp_path):
+    assert check(make_valid(tmp_path)) == []
+
+
+def test_invalid_json_reported(tmp_path):
+    make_valid(tmp_path)
+    (tmp_path / "Demo.Report/definition/pages/p1/page.json").write_text("{nope")
+    assert any("page.json" in e and "invalid JSON" in e for e in check(tmp_path))
+
+
+def test_schema_violation_reported(tmp_path):
+    make_valid(tmp_path)
+    p = tmp_path / "Demo.Report/definition/pages/p1/page.json"
+    write(p, {"$schema": S + "item/report/definition/page/2.1.0/schema.json", "name": "p1",
+              "displayOption": "FitToPage"})
+    assert any("page.json" in e and "displayName" in e for e in check(tmp_path))
+
+
+def test_pbip_points_to_missing_folder(tmp_path):
+    make_valid(tmp_path)
+    (tmp_path / "Demo.pbip").write_text(
+        (tmp_path / "Demo.pbip").read_text().replace("Demo.Report", "Gone.Report"))
+    assert any("Gone.Report" in e and "does not exist" in e for e in check(tmp_path))
+
+
+def test_visual_references_unknown_field(tmp_path):
+    make_valid(tmp_path)
+    write(tmp_path / "Demo.Report/definition/pages/p1/visuals/v1/visual.json", visual(field_prop="Nope"))
+    assert any("Quota.Nope" in e for e in check(tmp_path))
+
+
+def test_relationship_references_unknown_column(tmp_path):
+    make_valid(tmp_path)
+    rel = tmp_path / "Demo.SemanticModel/definition/relationships.tmdl"
+    rel.write_text(rel.read_text().replace("Origin.order_number", "Origin.missing"))
+    assert any("Origin.missing" in e and "relationship" in e for e in check(tmp_path))
+
+
+def test_tracked_cache_abf_reported(tmp_path):
+    make_valid(tmp_path)
+    (tmp_path / "Demo.SemanticModel/.pbi").mkdir()
+    (tmp_path / "Demo.SemanticModel/.pbi/cache.abf").write_bytes(b"x")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "-f", "-A"], cwd=tmp_path, check=True)
+    assert any("cache.abf" in e and "tracked" in e for e in check(tmp_path))

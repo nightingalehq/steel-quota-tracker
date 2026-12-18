@@ -1,5 +1,4 @@
 """Vendor the Microsoft Fabric JSON schemas used by PBIP/PBIR files (run rarely, commit result)."""
-import json
 import re
 import sys
 import urllib.request

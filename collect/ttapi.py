@@ -4,6 +4,8 @@ from __future__ import annotations
 import logging
 from datetime import date
 
+import requests
+
 BASE_URL = "https://www.trade-tariff.service.gov.uk/api/v2"
 TOKEN_URL = "https://auth.id.trade-tariff.service.gov.uk/oauth2/token"
 ACCEPT = "application/vnd.uktt.v2"
@@ -29,7 +31,7 @@ def get_token(client_id: str | None, client_secret: str | None, session) -> str 
         )
         resp.raise_for_status()
         return resp.json()["access_token"]
-    except Exception as exc:  # fall back to anonymous, never leak the secret
+    except (requests.RequestException, KeyError, ValueError) as exc:  # anonymous fallback; never log the secret
         log.warning("token request failed (%s); continuing anonymously", type(exc).__name__)
         return None
 

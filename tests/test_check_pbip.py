@@ -49,3 +49,10 @@ def test_tracked_cache_abf_reported(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["git", "add", "-f", "-A"], cwd=tmp_path, check=True)
     assert any("cache.abf" in e and "tracked" in e for e in check(tmp_path))
+
+
+def test_hardcoded_url_in_table_partition_reported(tmp_path):
+    make_valid(tmp_path)
+    t = tmp_path / "Demo.SemanticModel/definition/tables/Quota.tmdl"
+    t.write_text(t.read_text() + '\n\tpartition Quota = m\n\t\tsource = Web.Contents("https://example.com/x.csv")\n')
+    assert any("Quota.tmdl" in e and "hard-coded URL" in e and "DataPath" in e for e in check(tmp_path))

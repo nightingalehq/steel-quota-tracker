@@ -1,0 +1,8 @@
+title = "steel-quota-tracker"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known-safe fixtures"
+paths = ['''tests/fixtures/''', '''tools/schemas/''']

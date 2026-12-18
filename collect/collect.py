@@ -12,7 +12,7 @@ import json
 import logging
 import os
 import sys
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import requests
@@ -66,7 +66,7 @@ def run(
     result = validate(tables, previous)
 
     status = {
-        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "as_of": on.isoformat(),
         "ok": result.ok,
         "auth_mode": "token" if token else "anonymous",

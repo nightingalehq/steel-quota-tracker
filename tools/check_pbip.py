@@ -94,6 +94,9 @@ def _check_model(sm: Path, root: Path, errors: list[str]) -> dict[str, set[str]]
         errors.append(f"{sm.relative_to(root)}: definition.pbism missing")
     mdef = sm / "definition"
     tables = parse_tmdl_tables(mdef) if mdef.exists() else {}
+    for f in sorted((mdef / "tables").glob("*.tmdl")):
+        if re.search(r"https?://", f.read_text("utf-8")):
+            errors.append(f"{f.relative_to(root)}: hard-coded URL in a table; source data through DataPath")
     rels = mdef / "relationships.tmdl"
     if rels.exists():
         for line in rels.read_text("utf-8").splitlines():
@@ -146,9 +149,9 @@ def check(root: Path) -> list[str]:
                     errors.append(f"{vis.relative_to(root)}: unknown field {ent}.{prop}")
 
     if (root / ".git").exists():
-        out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True).stdout
+        out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True, check=False).stdout
         errors += [f"{f}: tracked file must not be committed" for f in out.splitlines()
-                   if f.endswith("cache.abf") or f.endswith("localSettings.json")]
+                   if f.endswith(("cache.abf", "localSettings.json"))]
     return errors
 
 

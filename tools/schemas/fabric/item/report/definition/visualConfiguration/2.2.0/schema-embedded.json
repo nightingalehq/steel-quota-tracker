@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualConfiguration/2.8.0/schema.embedded.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualConfiguration/2.2.0/schema.embedded.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Visual configuration",
     "description": "Defines the configuration of visuals.",
@@ -26,7 +26,7 @@
         },
         "objects": {
             "description": "Specifies the formatting to be set for different \"objects\" of the visual.",
-            "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/DataViewObjectDefinitions"
+            "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/DataViewObjectDefinitions"
         },
         "visualContainerObjects": {
             "description": "Specifies the formatting to be set for different \"objects\" of the container.",
@@ -95,7 +95,7 @@
             "type": "object",
             "properties": {
                 "field": {
-                    "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer",
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer",
                     "description": "Field to sort by"
                 },
                 "direction": {
@@ -167,7 +167,7 @@
             "type": "object",
             "properties": {
                 "field": {
-                    "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer",
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer",
                     "description": "The data field from the semantic model."
                 },
                 "queryRef": {
@@ -206,7 +206,7 @@
             "type": "object",
             "properties": {
                 "parameterExpr": {
-                    "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer",
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer",
                     "description": "Defines the parameter field.\nThis contains the DAX expression (in semantic model) that defines what fields will be projected in the field well from the parameter."
                 },
                 "index": {
@@ -273,7 +273,7 @@
                     "description": "Describes the instances that are expanded.\nOptional for the root expansion state.\nMust by Literal expressions.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                     }
                 },
                 "isToggled": {
@@ -298,7 +298,7 @@
                     "description": "Describes the instances that are expanded.\nMust by Literal expressions.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                     }
                 },
                 "isToggled": {
@@ -326,7 +326,7 @@
                     "description": "Describes the fields in the visual.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.4.0/schema.json#/definitions/QueryExpressionContainer"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                     }
                 },
                 "isCollapsed": {
@@ -393,7 +393,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Title",
@@ -413,7 +413,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/SubTitle",
@@ -433,7 +433,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Divider",
@@ -453,7 +453,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Spacing",
@@ -473,7 +473,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Background",
@@ -493,7 +493,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Padding",
@@ -513,7 +513,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/LockAspect",
@@ -533,7 +533,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/VisualContainerGeneralFormattingObjects",
@@ -553,7 +553,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/Border",
@@ -573,7 +573,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/DropShadow",
@@ -593,7 +593,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/VisualLink",
@@ -613,7 +613,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/VisualTooltip",
@@ -633,7 +633,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/StylePreset",
@@ -653,7 +653,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/VisualHeader",
@@ -673,7 +673,7 @@
                         "properties": {
                             "selector": {
                                 "description": "Defines the scope at which to apply the formatting for this object.\nCan also define rules for matching highlighted values and how multiple definitions for the same property should be ordered.",
-                                "$ref": "../../formattingObjectDefinitions/1.5.0/schema.json#/definitions/Selector"
+                                "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector"
                             },
                             "properties": {
                                 "$ref": "#/definitions/VisualHeaderTooltip",
@@ -742,10 +742,7 @@
                 "verticalSpacing": {},
                 "spaceBelowTitle": {},
                 "spaceBelowSubTitle": {},
-                "spaceBelowTitleArea": {},
-                "spaceAbovePlotArea": {},
-                "spaceAboveDivider": {},
-                "spaceAboveSubtitle": {}
+                "spaceBelowTitleArea": {}
             },
             "additionalProperties": false
         },
@@ -852,12 +849,7 @@
                 "actionFontColor": {},
                 "themedTitleFontColor": {},
                 "themedBackground": {},
-                "themedValueFontColor": {},
-                "showTooltipFieldsOnly": {},
-                "showSentenceFormat": {},
-                "sentenceTemplate": {},
-                "showChartSpecificTooltips": {},
-                "showValuesInBold": {}
+                "themedValueFontColor": {}
             },
             "additionalProperties": false
         },
@@ -895,8 +887,7 @@
                 "showPersonalizeVisualButton": {},
                 "showSmartNarrativeButton": {},
                 "showSetAlertButton": {},
-                "showFollowVisualButton": {},
-                "showCopilotSummaryButton": {}
+                "showFollowVisualButton": {}
             },
             "additionalProperties": false
         },

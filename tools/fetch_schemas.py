@@ -8,12 +8,13 @@ from urllib.parse import urljoin
 RAW = "https://raw.githubusercontent.com/microsoft/json-schemas/main/"
 ID = "https://developer.microsoft.com/json-schemas/"
 ROOTS = [
-    "fabric/item/report/definition/report/3.3.0/schema.json",
-    "fabric/item/report/definition/page/2.1.0/schema.json",
-    "fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "fabric/item/report/definition/report/3.0.0/schema.json",
+    "fabric/item/report/definition/page/2.0.0/schema.json",
+    "fabric/item/report/definition/visualContainer/2.4.0/schema.json",
     "fabric/item/report/definition/versionMetadata/1.0.0/schema.json",
-    "fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+    "fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
     "fabric/pbip/pbipProperties/1.0.0/schema.json",
+    "fabric/gitIntegration/platformProperties/2.0.0/schema.json",
     "fabric/item/report/definitionProperties/2.0.0/schema.json",
     "fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
 ]

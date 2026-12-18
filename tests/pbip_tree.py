@@ -12,7 +12,7 @@ def write(p: Path, data) -> None:
 
 def visual(field_entity="Quota", field_prop="Balance", name="v1"):
     return {
-        "$schema": S + "item/report/definition/visualContainer/2.13.0/schema.json",
+        "$schema": S + "item/report/definition/visualContainer/2.4.0/schema.json",
         "name": name,
         "position": {"x": 0, "y": 0, "width": 200, "height": 100},
         "visual": {
@@ -36,12 +36,12 @@ def make_valid(root: Path) -> Path:
     d = rep / "definition"
     write(d / "version.json", {"$schema": S + "item/report/definition/versionMetadata/1.0.0/schema.json",
                                "version": "2.0.0"})
-    write(d / "report.json", {"$schema": S + "item/report/definition/report/3.3.0/schema.json",
+    write(d / "report.json", {"$schema": S + "item/report/definition/report/3.0.0/schema.json",
                               "themeCollection": {}})
-    write(d / "pages" / "pages.json", {"$schema": S + "item/report/definition/pagesMetadata/1.1.0/schema.json",
+    write(d / "pages" / "pages.json", {"$schema": S + "item/report/definition/pagesMetadata/1.0.0/schema.json",
                                        "pageOrder": ["p1"], "activePageName": "p1"})
     write(d / "pages" / "p1" / "page.json", {
-        "$schema": S + "item/report/definition/page/2.1.0/schema.json",
+        "$schema": S + "item/report/definition/page/2.0.0/schema.json",
         "name": "p1", "displayName": "Overview", "displayOption": "FitToPage",
         "height": 720, "width": 1280})
     write(d / "pages" / "p1" / "visuals" / "v1" / "visual.json", visual())

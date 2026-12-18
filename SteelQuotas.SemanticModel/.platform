@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SteelQuotas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cd270a34-5b6f-4349-b9ed-89b1f4132549"
+  }
+}

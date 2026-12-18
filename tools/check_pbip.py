@@ -121,6 +121,9 @@ def check(root: Path) -> list[str]:
             if path and not (pbip.parent / path).is_dir():
                 errors.append(f"{pbip.name}: report folder {path} does not exist")
 
+    for platform in _walk(root, ".platform"):
+        _load(platform, root, errors)
+
     tables: dict[str, set[str]] = {}
     for sm in {p.parent for p in _walk(root, "definition.pbism")}:
         tables.update(_check_model(sm, root, errors))

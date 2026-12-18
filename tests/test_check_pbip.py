@@ -17,7 +17,7 @@ def test_invalid_json_reported(tmp_path):
 def test_schema_violation_reported(tmp_path):
     make_valid(tmp_path)
     p = tmp_path / "Demo.Report/definition/pages/p1/page.json"
-    write(p, {"$schema": S + "item/report/definition/page/2.1.0/schema.json", "name": "p1",
+    write(p, {"$schema": S + "item/report/definition/page/2.0.0/schema.json", "name": "p1",
               "displayOption": "FitToPage"})
     assert any("page.json" in e and "displayName" in e for e in check(tmp_path))
 
@@ -56,3 +56,14 @@ def test_hardcoded_url_in_table_partition_reported(tmp_path):
     t = tmp_path / "Demo.SemanticModel/definition/tables/Quota.tmdl"
     t.write_text(t.read_text() + '\n\tpartition Quota = m\n\t\tsource = Web.Contents("https://example.com/x.csv")\n')
     assert any("Quota.tmdl" in e and "hard-coded URL" in e and "DataPath" in e for e in check(tmp_path))
+
+
+def test_platform_file_is_schema_checked(tmp_path):
+    make_valid(tmp_path)
+    good = {"$schema": S + "gitIntegration/platformProperties/2.0.0/schema.json",
+            "metadata": {"type": "Report", "displayName": "Demo"},
+            "config": {"version": "2.0", "logicalId": "0d4f49fa-899b-4976-87f9-8dc3f8984a79"}}
+    write(tmp_path / "Demo.Report/.platform", good)
+    assert check(tmp_path) == []
+    write(tmp_path / "Demo.Report/.platform", {k: v for k, v in good.items() if k != "metadata"})
+    assert any(".platform" in e and "metadata" in e for e in check(tmp_path))

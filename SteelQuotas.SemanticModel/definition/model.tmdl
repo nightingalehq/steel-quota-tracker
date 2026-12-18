@@ -18,3 +18,5 @@ ref expression DataPath
 ref expression GetBinary
 ref expression GetCsv
 ref expression GetTariffMeasures
+
+ref cultureInfo en-GB

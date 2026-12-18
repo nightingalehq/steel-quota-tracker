@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/semanticQuery/1.4.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/semanticQuery/1.3.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Semantic Query",
     "description": "Defines shared definitions for queries and filters.",
@@ -74,11 +74,6 @@
                 "Annotations": {
                     "description": "Auxiliary metadata for this expression.",
                     "type": "object",
-                    "properties": {
-                        "customTotalMetadata": {
-                            "$ref": "#/definitions/QueryCustomTotalMetadata"
-                        }
-                    },
                     "additionalProperties": {}
                 },
                 "SourceRef": {
@@ -1900,20 +1895,6 @@
             "additionalProperties": false,
             "required": [
                 "Entity"
-            ]
-        },
-        "QueryCustomTotalMetadata": {
-            "description": "Metadata for custom total calculations. Used to differentiate custom total calculations from normal visual calculations, enabling operations that need to identify which column a custom total belongs to.",
-            "type": "object",
-            "properties": {
-                "baseQueryName": {
-                    "description": "The query name of the base column that this custom total references. This establishes the relationship between a custom total and the column it refers to.",
-                    "type": "string"
-                }
-            },
-            "additionalProperties": false,
-            "required": [
-                "baseQueryName"
             ]
         }
     }

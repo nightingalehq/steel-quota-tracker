@@ -1,13 +1,16 @@
 table Threshold
+	lineageTag: 8d5db83f-a786-47a4-91a3-54bd5968024b
 
 	column Level
 		dataType: string
+		lineageTag: 7eace5f3-455c-4ee7-a03b-55296e102e3d
 		summarizeBy: none
 		sourceColumn: Level
 
 	column MinPctUsed
 		dataType: double
 		formatString: 0%
+		lineageTag: 8fb1b623-67da-4ef8-b9f4-08e10a82574a
 		summarizeBy: none
 		sourceColumn: MinPctUsed
 
@@ -18,3 +21,4 @@ table Threshold
 					Source = #table(type table [Level = text, MinPctUsed = number], {{"WATCH", 0.7}, {"CRITICAL", 0.9}})
 				in
 					Source
+

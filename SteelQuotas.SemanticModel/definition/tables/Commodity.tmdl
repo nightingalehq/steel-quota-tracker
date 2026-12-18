@@ -1,17 +1,21 @@
 table Commodity
+	lineageTag: c073f798-7e9e-423e-9d8d-b6c5f3e4b924
 
 	column order_number
 		dataType: string
+		lineageTag: 221e6b8c-f66a-4be9-b03b-9e45f8669e8f
 		summarizeBy: none
 		sourceColumn: order_number
 
 	column commodity_code
 		dataType: string
+		lineageTag: c87f2a76-834a-4d17-916b-9821e8b5aa23
 		summarizeBy: none
 		sourceColumn: commodity_code
 
 	column description
 		dataType: string
+		lineageTag: 96f6623f-8b42-4d15-b394-34705e089b46
 		summarizeBy: none
 		sourceColumn: description
 
@@ -23,3 +27,4 @@ table Commodity
 					Typed = Table.TransformColumnTypes(Source, {{"order_number", type text}, {"commodity_code", type text}, {"description", type text}})
 				in
 					Typed
+

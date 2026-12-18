@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "tbl_run",
   "position": {
     "x": 740,
     "y": 192,
     "z": 9,
-    "width": 516,
     "height": 488,
+    "width": 516,
     "tabOrder": 9
   },
   "visual": {
@@ -89,7 +89,6 @@
         }
       }
     },
-    "objects": {},
     "drillFilterOtherVisuals": true
   }
 }

@@ -3,6 +3,15 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Quota","Origin","Commodity","Category","QuotaSnapshot","Date","Threshold","RunStatus","TariffMeasure","DataPath","GetBinary","GetCsv","GetTariffMeasures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Quota
 ref table Origin
@@ -13,10 +22,12 @@ ref table Date
 ref table Threshold
 ref table RunStatus
 ref table TariffMeasure
-
-ref expression DataPath
-ref expression GetBinary
-ref expression GetCsv
-ref expression GetTariffMeasures
+ref table DateTableTemplate_0f080430-b2f3-4a3a-818c-03247552ed03
+ref table LocalDateTable_9d96828b-6396-43be-8997-2fe52092a60c
+ref table LocalDateTable_c5399035-e418-4664-b840-8a2f8c220628
+ref table LocalDateTable_290369ca-7437-482f-82ec-021a2f89e322
+ref table LocalDateTable_721b3e62-90d2-413e-b342-6224a412433d
+ref table LocalDateTable_1979abb3-a6f8-4d09-881b-01050543098a
 
 ref cultureInfo en-GB
+

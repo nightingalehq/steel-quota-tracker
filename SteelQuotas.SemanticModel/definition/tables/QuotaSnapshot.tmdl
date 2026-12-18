@@ -1,21 +1,27 @@
 table QuotaSnapshot
+	lineageTag: ef2b58ca-ef36-438a-8c15-e5a491e5aece
 
 	column date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 55e96d5e-e2cb-4dde-9f59-c74e05bd38f6
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column sid
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 01890283-d1fd-4aba-a58c-5ed69cd28130
 		summarizeBy: none
 		sourceColumn: sid
 
 	column balance
 		dataType: double
 		formatString: #,##0
+		lineageTag: d93279b8-57ba-4717-a9f9-de03982ccd75
 		summarizeBy: none
 		sourceColumn: balance
 
@@ -29,3 +35,6 @@ table QuotaSnapshot
 				CurrentOnly = Table.SelectRows(Typed, each List.Contains(Current, [sid]))
 				in
 					CurrentOnly
+
+	annotation PBI_ResultType = Table
+

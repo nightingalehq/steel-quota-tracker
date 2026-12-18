@@ -1,15 +1,18 @@
 expression DataPath = "https://raw.githubusercontent.com/nightingalehq/steel-quota-tracker/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4c936a2f-e82b-493c-adc2-f079bf4e9477
+
+	annotation PBI_ResultType = Text
 
 /// Reads a file from DataPath. A URL uses RelativePath so the Power BI service can refresh it;
 /// anything else is treated as a local folder path ending in a backslash.
-expression GetBinary = ```
+expression GetBinary =
 		(name as text) as binary =>
 		if Text.StartsWith(DataPath, "http")
 		then Web.Contents(DataPath, [RelativePath = name])
 		else File.Contents(DataPath & name)
-		```
+	lineageTag: d76926bd-5319-4431-a5d8-2224f09a1555
 
-expression GetCsv = ```
+expression GetCsv =
 		(name as text) as table =>
 		let
 			Raw = Csv.Document(GetBinary(name), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
@@ -17,10 +20,10 @@ expression GetCsv = ```
 			Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted))
 		in
 			Blanks
-		```
+	lineageTag: 94baf1ab-bc36-4ad8-a501-984892a48cbb
 
 /// Live tariff measures for one commodity code from the UK Trade Tariff API (anonymous, UK-wide).
-expression GetTariffMeasures = ```
+expression GetTariffMeasures =
 		(code as text) as table =>
 		let
 			Raw = Web.Contents(
@@ -75,4 +78,5 @@ expression GetTariffMeasures = ```
 			)
 		in
 			Result
-		```
+	lineageTag: 4e09801f-be77-45b6-881b-b34f34e455a9
+

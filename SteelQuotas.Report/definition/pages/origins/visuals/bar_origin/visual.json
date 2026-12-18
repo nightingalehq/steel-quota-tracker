@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "bar_origin",
   "position": {
     "x": 24,
     "y": 160,
     "z": 5,
-    "width": 480,
     "height": 520,
+    "width": 480,
     "tabOrder": 5
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Origin.geo_name",
-              "nativeQueryRef": "geo_name"
+              "nativeQueryRef": "geo_name",
+              "active": true
             }
           ]
         },

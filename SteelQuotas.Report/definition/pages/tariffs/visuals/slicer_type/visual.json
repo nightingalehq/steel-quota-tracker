@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "slicer_type",
   "position": {
     "x": 24,
     "y": 100,
     "z": 5,
-    "width": 420,
     "height": 44,
+    "width": 420,
     "tabOrder": 5
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "TariffMeasure.measure_type",
-              "nativeQueryRef": "measure_type"
+              "nativeQueryRef": "measure_type",
+              "active": true
             }
           ]
         }
@@ -46,8 +47,39 @@
             }
           }
         }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ea7d16148a9057010340",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "TariffMeasure"
+              }
+            },
+            "Property": "measure_type"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

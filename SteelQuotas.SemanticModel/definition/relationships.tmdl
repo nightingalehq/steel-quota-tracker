@@ -1,7 +1,7 @@
 relationship origin_quota
+	crossFilteringBehavior: bothDirections
 	fromColumn: Origin.order_number
 	toColumn: Quota.order_number
-	crossFilteringBehavior: bothDirections
 
 relationship commodity_quota
 	fromColumn: Commodity.order_number
@@ -18,3 +18,29 @@ relationship snapshot_quota
 relationship snapshot_date
 	fromColumn: QuotaSnapshot.date
 	toColumn: Date.Date
+
+relationship efbf0c3a-5e8f-44d8-b256-eed2fbca0c12
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Quota.valid_from
+	toColumn: LocalDateTable_9d96828b-6396-43be-8997-2fe52092a60c.Date
+
+relationship fa7a771e-f703-4e84-8358-5ce5a9e348b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Quota.valid_to
+	toColumn: LocalDateTable_c5399035-e418-4664-b840-8a2f8c220628.Date
+
+relationship 948dc60c-dd43-4a5a-889f-962da78c94f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Quota.last_allocation_date
+	toColumn: LocalDateTable_290369ca-7437-482f-82ec-021a2f89e322.Date
+
+relationship 27159648-d19a-40f4-be9e-e44722f49924
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_721b3e62-90d2-413e-b342-6224a412433d.Date
+
+relationship ce4ae005-6f0f-4efb-8323-576e448a7275
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RunStatus.as_of
+	toColumn: LocalDateTable_1979abb3-a6f8-4d09-881b-01050543098a.Date
+

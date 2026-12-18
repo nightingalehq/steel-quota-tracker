@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "bar_category",
   "position": {
     "x": 24,
     "y": 192,
     "z": 10,
-    "width": 520,
     "height": 488,
+    "width": 520,
     "tabOrder": 10
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Category.category_label",
-              "nativeQueryRef": "category_label"
+              "nativeQueryRef": "category_label",
+              "active": true
             }
           ]
         },

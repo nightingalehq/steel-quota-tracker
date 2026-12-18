@@ -1,55 +1,82 @@
 table RunStatus
+	lineageTag: 54d9b7a2-2893-405b-ad9c-9be4f0285296
 
 	column run_at
 		dataType: string
+		lineageTag: e4f76d8b-8df8-4542-8344-997020c4af56
 		summarizeBy: none
 		sourceColumn: run_at
 
 	column as_of
 		dataType: dateTime
 		formatString: dd mmm yyyy
+		lineageTag: ad186ab1-0b89-41a1-b262-8b9c98808519
 		summarizeBy: none
 		sourceColumn: as_of
 
+		variation Variation
+			isDefault
+			relationship: ce4ae005-6f0f-4efb-8323-576e448a7275
+			defaultHierarchy: LocalDateTable_1979abb3-a6f8-4d09-881b-01050543098a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column ok
 		dataType: boolean
+		lineageTag: 5f94141d-28db-4c10-9faa-041f59ae11a5
 		summarizeBy: none
 		sourceColumn: ok
 
 	column auth_mode
 		dataType: string
+		lineageTag: 894c36c5-ec63-41f3-b7b4-47173a57e80d
 		summarizeBy: none
 		sourceColumn: auth_mode
 
 	column order_numbers
 		dataType: int64
 		formatString: 0
-		summarizeBy: none
+		lineageTag: b0e4062b-7066-45ba-bd15-ce1c33d4c469
+		summarizeBy: sum
 		sourceColumn: order_numbers
+
+		annotation SummarizationSetBy = Automatic
 
 	column quota_definitions
 		dataType: int64
 		formatString: 0
-		summarizeBy: none
+		lineageTag: 6d8c52b5-e745-402d-8629-743350935e0b
+		summarizeBy: sum
 		sourceColumn: quota_definitions
+
+		annotation SummarizationSetBy = Automatic
 
 	column previous_definitions
 		dataType: int64
 		formatString: 0
-		summarizeBy: none
+		lineageTag: 168ab6b6-a34e-42a9-a058-bf4404dc3b4a
+		summarizeBy: sum
 		sourceColumn: previous_definitions
+
+		annotation SummarizationSetBy = Automatic
 
 	column warnings
 		dataType: int64
 		formatString: 0
-		summarizeBy: none
+		lineageTag: 6b6ff1ef-84a2-4f41-8182-2d606cb25ff7
+		summarizeBy: sum
 		sourceColumn: warnings
+
+		annotation SummarizationSetBy = Automatic
 
 	column errors
 		dataType: int64
 		formatString: 0
-		summarizeBy: none
+		lineageTag: ce4978a0-d2b5-460f-bb6c-b61fb2571f50
+		summarizeBy: sum
 		sourceColumn: errors
+
+		annotation SummarizationSetBy = Automatic
 
 	partition RunStatus = m
 		mode: import
@@ -67,3 +94,4 @@ table RunStatus
 					)
 				in
 					Row
+

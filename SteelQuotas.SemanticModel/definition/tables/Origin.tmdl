@@ -1,22 +1,27 @@
 table Origin
+	lineageTag: 17beca73-15fc-431c-b7c5-0d0b531b2290
 
 	column order_number
 		dataType: string
+		lineageTag: f7d20038-5503-4707-af90-205a1473c028
 		summarizeBy: none
 		sourceColumn: order_number
 
 	column geo_id
 		dataType: string
+		lineageTag: d73f86c1-1436-4621-8e77-f847f643d49d
 		summarizeBy: none
 		sourceColumn: geo_id
 
 	column geo_name
 		dataType: string
+		lineageTag: 68675f3f-2942-492c-89c6-0e74800abf4d
 		summarizeBy: none
 		sourceColumn: geo_name
 
 	column excluded_geo_ids
 		dataType: string
+		lineageTag: e4618b4d-6aab-44c6-8ade-8d2e33a3b09d
 		summarizeBy: none
 		sourceColumn: excluded_geo_ids
 
@@ -28,3 +33,4 @@ table Origin
 					Typed = Table.TransformColumnTypes(Source, {{"order_number", type text}, {"geo_id", type text}, {"geo_name", type text}, {"excluded_geo_ids", type text}})
 				in
 					Typed
+

@@ -1,35 +1,41 @@
 table Category
+	lineageTag: b65b657a-d4a9-46dd-b1e8-aa7d2dab00e6
 
 	column category_id
 		dataType: string
+		lineageTag: ba46d109-145e-4475-bbd1-4d573bb05ada
 		summarizeBy: none
 		sourceColumn: category_id
 
 	column category_label
 		dataType: string
-		sortByColumn: sort_order
+		lineageTag: 24092233-3d71-469f-b48d-a7c520fe09fc
 		summarizeBy: none
 		sourceColumn: category_label
+		sortByColumn: sort_order
 
 	column category_name
 		dataType: string
-		sortByColumn: sort_order
+		lineageTag: 87079e80-6c4b-40a2-be7d-eebab8c79ad9
 		summarizeBy: none
 		sourceColumn: category_name
+		sortByColumn: sort_order
 
 	column sort_order
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 40d15b9c-56f0-4849-9959-bd0e7319c343
 		summarizeBy: none
 		sourceColumn: sort_order
 
 	partition Category = m
 		mode: import
 		source =
-			let
-				Source = GetCsv("categories.csv"),
-				Typed = Table.TransformColumnTypes(Source, {{"category_id", type text}, {"category_name", type text}, {"sort_order", Int64.Type}}),
-				Labelled = Table.AddColumn(Typed, "category_label", each "Cat " & [category_id] & " · " & [category_name], type text)
-			in
-				Labelled
+				let
+					Source = GetCsv("categories.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"category_id", type text}, {"category_name", type text}, {"sort_order", Int64.Type}}),
+					Labelled = Table.AddColumn(Typed, "category_label", each "Cat " & [category_id] & " · " & [category_name], type text)
+				in
+					Labelled
+

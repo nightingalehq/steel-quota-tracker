@@ -1,38 +1,47 @@
 table Quota
+	lineageTag: 45883162-4bdd-460f-b418-7d3861fc9c44
 
 	/// Total quota volume (kg).
 	measure 'Volume (kg)' = CALCULATE ( SUM ( Quota[initial_volume] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
+		lineageTag: 0059cb75-2892-446a-8d9c-752d91ddab9a
 
 	measure Quotas = COUNTROWS ( Quota )
 		formatString: 0
 		displayFolder: Quota
+		lineageTag: a7b55dfd-0daa-41f5-86c8-5be0b9a07024
 
 	measure 'Snapshot Balance' = SUM ( QuotaSnapshot[balance] )
 		formatString: #,##0
 		displayFolder: Burn-down
+		lineageTag: 7f5feb92-c1d9-438b-9d56-0bdc224771a3
 
 	measure 'Balance (kg)' = CALCULATE ( SUM ( Quota[balance] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
+		lineageTag: d744b670-9c24-4c96-b006-8c96890467cd
 
 	measure 'Used (kg)' = [Volume (kg)] - [Balance (kg)]
 		formatString: #,##0
 		displayFolder: Quota
+		lineageTag: 3f473f1a-e854-44db-86ec-1a7710773312
 
 	/// Can be negative when a carry-over transfer leaves the balance above the initial volume.
 	measure '% Used' = DIVIDE ( [Used (kg)], [Volume (kg)] )
 		formatString: 0.0%
 		displayFolder: Quota
+		lineageTag: bd4348a1-de14-4d39-8a8b-5392610d26e3
 
 	measure 'Watch At' = LOOKUPVALUE ( Threshold[MinPctUsed], Threshold[Level], "WATCH" )
 		formatString: 0%
 		displayFolder: Status
+		lineageTag: 17465656-0f70-4464-b9fe-5141ea378768
 
 	measure 'Critical At' = LOOKUPVALUE ( Threshold[MinPctUsed], Threshold[Level], "CRITICAL" )
 		formatString: 0%
 		displayFolder: Status
+		lineageTag: 8a0784ae-067b-493a-8457-5038b57824ff
 
 	measure 'Quota Status' =
 			VAR pct = [% Used]
@@ -46,6 +55,7 @@ table Quota
 					"OPEN"
 				)
 		displayFolder: Status
+		lineageTag: e5340722-190d-4246-a025-76576a7ad7f5
 
 	/// Status colours are deliberately separate from the brand palette.
 	measure 'Status Colour' =
@@ -58,22 +68,27 @@ table Quota
 				"#8A8D99"
 			)
 		displayFolder: Status
+		lineageTag: 39505d93-df5d-4275-882d-11477d3c7b4c
 
 	measure 'Quotas Critical' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "CRITICAL" )
 		formatString: 0
 		displayFolder: Status
+		lineageTag: 8181e937-c4e1-4991-b828-b3ab5a5509bb
 
 	measure 'Quotas Exhausted' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "EXHAUSTED" )
 		formatString: 0
 		displayFolder: Status
+		lineageTag: fec55d1f-c54e-492c-85fd-15e087ccae40
 
 	measure 'Quotas Watch' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "WATCH" )
 		formatString: 0
 		displayFolder: Status
+		lineageTag: 1482e734-7ca8-4600-ac68-150fbb13c518
 
 	measure Origins = DISTINCTCOUNT ( Origin[geo_id] )
 		formatString: 0
 		displayFolder: Quota
+		lineageTag: 22607672-d95d-46ea-b95c-ddd130a0c41a
 
 	measure 'Origin Summary' =
 			VAR c = [Quotas Critical]
@@ -86,6 +101,7 @@ table Quota
 					"all open"
 				) & " of " & [Origins] & " origins"
 		displayFolder: Status
+		lineageTag: cdd9dfaf-ebe1-4fd1-b14f-f7b5ee1dbef7
 
 	/// Straight-line burn-down from daily snapshots. Blank until 7 snapshots exist.
 	measure 'Days to Exhaustion' =
@@ -99,86 +115,131 @@ table Quota
 				IF ( points < 7 || perDay <= 0, BLANK (), DIVIDE ( b1, perDay ) )
 		formatString: 0
 		displayFolder: Burn-down
+		lineageTag: e01a0a04-5a17-4b46-84f3-83bbc90cbe12
 
 	measure 'Data As Of' = MAX ( RunStatus[as_of] )
 		formatString: dd mmm yyyy
 		displayFolder: Data health
+		lineageTag: 4a7c1396-fb7f-4b40-b664-52b45240bb30
 
 	measure 'Last Run OK' = IF ( SELECTEDVALUE ( RunStatus[ok], FALSE () ), "OK", "FAILED" )
 		displayFolder: Data health
+		lineageTag: da6060e9-54b9-4a6a-bac0-f05c6eb77475
 
 	measure 'Rows Last Run' = SUM ( RunStatus[quota_definitions] )
 		formatString: #,##0
 		displayFolder: Data health
+		lineageTag: 462c2d2c-f878-4f3d-ae0c-2a377194dd90
 
 	column sid
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: bef35493-91db-4918-9d3d-407f0586ac5f
 		summarizeBy: none
 		sourceColumn: sid
 
 	column order_number
 		dataType: string
+		lineageTag: 704267cf-8f57-41e7-b4dd-95cd1592a604
 		summarizeBy: none
 		sourceColumn: order_number
 
 	column category
 		dataType: string
+		lineageTag: 3c6281e9-e6f6-4519-aa19-257db7ca0a4e
 		summarizeBy: none
 		sourceColumn: category
 
 	column initial_volume
 		dataType: double
 		formatString: #,##0
-		summarizeBy: none
+		lineageTag: 0aec1ece-8e78-4364-930f-7e6aa6d374e2
+		summarizeBy: sum
 		sourceColumn: initial_volume
+
+		annotation SummarizationSetBy = Automatic
 
 	column balance
 		dataType: double
 		formatString: #,##0
-		summarizeBy: none
+		lineageTag: 526f20b0-e9be-4d3c-a96e-0bd4de3d7f87
+		summarizeBy: sum
 		sourceColumn: balance
+
+		annotation SummarizationSetBy = Automatic
 
 	column used
 		dataType: double
 		formatString: #,##0
-		summarizeBy: none
+		lineageTag: 77b3fb14-c3fb-402b-8346-36fe80335fbf
+		summarizeBy: sum
 		sourceColumn: used
+
+		annotation SummarizationSetBy = Automatic
 
 	column pct_used
 		dataType: double
 		formatString: 0.0%
-		summarizeBy: none
+		lineageTag: db43ce15-90d8-43d9-aaaa-3db819303806
+		summarizeBy: sum
 		sourceColumn: pct_used
+
+		annotation SummarizationSetBy = Automatic
 
 	column status
 		dataType: string
+		lineageTag: 62f7be5e-523c-47c0-8ab8-9af1ef5d1a0b
 		summarizeBy: none
 		sourceColumn: status
 
 	column unit
 		dataType: string
+		lineageTag: 4167d7e7-973b-47e8-a54e-581221c04ab1
 		summarizeBy: none
 		sourceColumn: unit
 
 	column valid_from
 		dataType: dateTime
 		formatString: dd mmm yyyy
+		lineageTag: 46cf0e8c-dbda-46d6-a22a-97fa5694cdce
 		summarizeBy: none
 		sourceColumn: valid_from
+
+		variation Variation
+			isDefault
+			relationship: efbf0c3a-5e8f-44d8-b256-eed2fbca0c12
+			defaultHierarchy: LocalDateTable_9d96828b-6396-43be-8997-2fe52092a60c.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column valid_to
 		dataType: dateTime
 		formatString: dd mmm yyyy
+		lineageTag: 7b6f6f8d-5e90-41fd-b9d2-b4a4d61b066f
 		summarizeBy: none
 		sourceColumn: valid_to
+
+		variation Variation
+			isDefault
+			relationship: fa7a771e-f703-4e84-8358-5ce5a9e348b7
+			defaultHierarchy: LocalDateTable_c5399035-e418-4664-b840-8a2f8c220628.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column last_allocation_date
 		dataType: dateTime
 		formatString: dd mmm yyyy
+		lineageTag: 2804d103-083d-4a28-8031-ef0dfcc05f76
 		summarizeBy: none
 		sourceColumn: last_allocation_date
+
+		variation Variation
+			isDefault
+			relationship: 948dc60c-dd43-4a5a-889f-962da78c94f8
+			defaultHierarchy: LocalDateTable_290369ca-7437-482f-82ec-021a2f89e322.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Quota = m
 		mode: import
@@ -197,3 +258,4 @@ table Quota
 					)
 				in
 					Typed
+

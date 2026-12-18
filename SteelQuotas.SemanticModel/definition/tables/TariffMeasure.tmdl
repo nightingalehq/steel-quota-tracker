@@ -1,52 +1,63 @@
 table TariffMeasure
+	lineageTag: 3d4bb529-02ce-48c1-bc0a-bf9cb7feb57a
 
 	column commodity_code
 		dataType: string
+		lineageTag: ca4ed561-2280-41ec-ba76-c8ebdaad5618
 		summarizeBy: none
 		sourceColumn: commodity_code
 
 	column order_number
 		dataType: string
+		lineageTag: 89889dc8-7631-46b2-8990-416a40cdae04
 		summarizeBy: none
 		sourceColumn: order_number
 
 	column measure_id
 		dataType: string
+		lineageTag: f138fd8b-a741-45d1-830d-7a332d8b1422
 		summarizeBy: none
 		sourceColumn: measure_id
 
 	column measure_type_id
 		dataType: string
+		lineageTag: 3abdfb5a-cab8-43c3-accb-e5960f06f603
 		summarizeBy: none
 		sourceColumn: measure_type_id
 
 	column measure_type
 		dataType: string
+		lineageTag: 78dd08db-24ad-4542-a8f7-2ee479595e06
 		summarizeBy: none
 		sourceColumn: measure_type
 
 	column origin_id
 		dataType: string
+		lineageTag: 931e4bcc-06a7-48fb-879e-13500310b11f
 		summarizeBy: none
 		sourceColumn: origin_id
 
 	column origin
 		dataType: string
+		lineageTag: cc286e89-14f0-4a09-9c05-68cc3bfbb169
 		summarizeBy: none
 		sourceColumn: origin
 
 	column duty
 		dataType: string
+		lineageTag: 4606825e-4735-498c-b365-4bfe9a11f440
 		summarizeBy: none
 		sourceColumn: duty
 
 	column vat
 		dataType: boolean
+		lineageTag: 8646681b-727e-42bb-b0fd-a085debe1a1b
 		summarizeBy: none
 		sourceColumn: vat
 
 	column valid_from
 		dataType: string
+		lineageTag: e317b8b4-f9dc-448a-bba9-27d6f9b13f9a
 		summarizeBy: none
 		sourceColumn: valid_from
 
@@ -59,3 +70,4 @@ table TariffMeasure
 					Combined = Table.Combine(Tables)
 				in
 					Combined
+

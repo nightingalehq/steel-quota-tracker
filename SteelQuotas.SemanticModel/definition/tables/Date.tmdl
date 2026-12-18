@@ -1,10 +1,19 @@
 table Date
+	lineageTag: 521bde79-7d58-4eb5-88f8-9c144910b483
 
 	column Date
 		dataType: dateTime
 		formatString: dd mmm yyyy
+		lineageTag: b6b7e406-c79f-49bb-b595-e2518b20468d
 		summarizeBy: none
 		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 27159648-d19a-40f4-be9e-e44722f49924
+			defaultHierarchy: LocalDateTable_721b3e62-90d2-413e-b342-6224a412433d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Date = m
 		mode: import
@@ -16,3 +25,4 @@ table Date
 					AsTable = Table.TransformColumnTypes(Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}), {{"Date", type date}})
 				in
 					AsTable
+

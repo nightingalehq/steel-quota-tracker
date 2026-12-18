@@ -1,0 +1,8 @@
+# Optional: `lefthook install`. Keep hooks fast so nobody reaches for --no-verify.
+pre-commit:
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --config .gitleaks.toml --redact
+    ruff:
+      glob: "*.py"
+      run: .venv/bin/python -m ruff check {staged_files}

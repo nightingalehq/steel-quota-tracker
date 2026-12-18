@@ -45,7 +45,9 @@ def _load(path: Path, root: Path, errors: list[str]):
         errors.append(f"{rel}: schema not vendored ({schema_url}); run tools/fetch_schemas.py")
         return data
     schema = json.loads(local.read_text("utf-8"))
-    for err in sorted(Draft7Validator(schema, registry=_REGISTRY).iter_errors(data), key=str):
+    # A fallback copy (newer version not yet published) carries its own older $schema URL.
+    checked = {**data, "$schema": schema.get("$id", schema_url)}
+    for err in sorted(Draft7Validator(schema, registry=_REGISTRY).iter_errors(checked), key=str):
         where = "/".join(str(p) for p in err.absolute_path) or "(root)"
         errors.append(f"{rel}: schema violation at {where}: {err.message[:200]}")
     return data

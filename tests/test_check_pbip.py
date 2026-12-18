@@ -75,3 +75,27 @@ def test_measure_and_column_with_same_name_reported(tmp_path):
     t.write_text(t.read_text() + "\n\tcolumn balance\n\t\tdataType: double\n\t\tsourceColumn: balance\n")
     errs = check(tmp_path)
     assert any("Quota" in e and "Balance" in e and "balance" in e and "case-insensitive" in e for e in errs)
+
+
+def test_newer_unpublished_schema_version_still_validated_against_closest(tmp_path):
+    """Desktop writes schema versions Microsoft has not published; fall back, but keep checking content."""
+    make_valid(tmp_path)
+    p = tmp_path / "Demo.Report/definition/pages/p1/page.json"
+    page = {"$schema": S + "item/report/definition/page/2.0.0/schema.json", "name": "p1",
+            "displayName": "Overview", "displayOption": "FitToPage"}
+    # same version as vendored but pretend the file's own $schema says it is newer: copy vendored 2.0.0 as 2.99.0
+    import shutil
+
+    from tools import check_pbip
+
+    src = check_pbip.SCHEMA_DIR / "fabric/item/report/definition/page/2.0.0"
+    dst = check_pbip.SCHEMA_DIR / "fabric/item/report/definition/page/2.99.0"
+    shutil.copytree(src, dst)
+    try:
+        write(p, {**page, "$schema": S + "item/report/definition/page/2.99.0/schema.json"})
+        assert check(tmp_path) == []
+        bad = {k: v for k, v in page.items() if k != "displayName"}
+        write(p, {**bad, "$schema": S + "item/report/definition/page/2.99.0/schema.json"})
+        assert any("displayName" in e for e in check(tmp_path))
+    finally:
+        shutil.rmtree(dst)

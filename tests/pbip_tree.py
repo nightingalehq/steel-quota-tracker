@@ -36,9 +36,9 @@ def make_valid(root: Path) -> Path:
     d = rep / "definition"
     write(d / "version.json", {"$schema": S + "item/report/definition/versionMetadata/1.0.0/schema.json",
                                "version": "2.0.0"})
-    write(d / "report.json", {"$schema": S + "item/report/definition/report/3.0.0/schema.json",
+    write(d / "report.json", {"$schema": S + "item/report/definition/report/3.5.0/schema.json",
                               "themeCollection": {}})
-    write(d / "pages" / "pages.json", {"$schema": S + "item/report/definition/pagesMetadata/1.0.0/schema.json",
+    write(d / "pages" / "pages.json", {"$schema": S + "item/report/definition/pagesMetadata/1.1.0/schema.json",
                                        "pageOrder": ["p1"], "activePageName": "p1"})
     write(d / "pages" / "p1" / "page.json", {
         "$schema": S + "item/report/definition/page/2.0.0/schema.json",

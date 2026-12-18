@@ -15,6 +15,8 @@ Short entries by area: what went wrong, how to spot it, the fix.
 - Desktop could not be run while authoring. Anything not covered by `tools/check_pbip.py` still needs opening in Desktop.
 
 - A partition may reference other queries or touch a data source, not both (Formula.Firewall). `QuotaSnapshot` and `TariffMeasure` therefore read what they need inline with `GetCsv`.
+- Power BI names are case-insensitive: a measure `Balance` cannot share a table with a column `balance`. Microsoft's TMDL parser accepts it; Desktop fails to load with `PFE_XL_MEASURE_COLUMN_ALREADY_EXIST`. `tools/check_pbip.py` now catches it. Measures carry a unit or role suffix (`Balance (kg)`, `Quota Status`).
+- Desktop only reports model errors it meets while loading; fix one, reopen, and expect the next. Send the Desktop error text (Copy details) rather than a description.
 - Do not use `MAX` on a boolean column in DAX; use `SELECTEDVALUE`.
 - A relationship that must filter the "one" side from the "many" side needs `crossFilteringBehavior: bothDirections` (Origin to Quota).
 - `quota_transfers` is empty at each quarter start; validation must not treat that as a drop.

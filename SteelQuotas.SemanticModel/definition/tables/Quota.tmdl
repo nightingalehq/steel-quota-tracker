@@ -1,7 +1,7 @@
 table Quota
 
 	/// Total quota volume (kg).
-	measure Volume = CALCULATE ( SUM ( Quota[initial_volume] ), Quota[unit] = "Kilogram (kg)" )
+	measure 'Volume (kg)' = CALCULATE ( SUM ( Quota[initial_volume] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
 
@@ -13,16 +13,16 @@ table Quota
 		formatString: #,##0
 		displayFolder: Burn-down
 
-	measure Balance = CALCULATE ( SUM ( Quota[balance] ), Quota[unit] = "Kilogram (kg)" )
+	measure 'Balance (kg)' = CALCULATE ( SUM ( Quota[balance] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
 
-	measure Used = [Volume] - [Balance]
+	measure 'Used (kg)' = [Volume (kg)] - [Balance (kg)]
 		formatString: #,##0
 		displayFolder: Quota
 
 	/// Can be negative when a carry-over transfer leaves the balance above the initial volume.
-	measure '% Used' = DIVIDE ( [Used], [Volume] )
+	measure '% Used' = DIVIDE ( [Used (kg)], [Volume (kg)] )
 		formatString: 0.0%
 		displayFolder: Quota
 
@@ -34,13 +34,13 @@ table Quota
 		formatString: 0%
 		displayFolder: Status
 
-	measure Status =
+	measure 'Quota Status' =
 			VAR pct = [% Used]
 			RETURN
 				SWITCH (
 					TRUE (),
 					ISBLANK ( pct ), IF ( COUNTROWS ( Quota ) > 0, "n/a" ),
-					[Balance] <= 0, "EXHAUSTED",
+					[Balance (kg)] <= 0, "EXHAUSTED",
 					pct >= [Critical At], "CRITICAL",
 					pct >= [Watch At], "WATCH",
 					"OPEN"
@@ -50,7 +50,7 @@ table Quota
 	/// Status colours are deliberately separate from the brand palette.
 	measure 'Status Colour' =
 			SWITCH (
-				[Status],
+				[Quota Status],
 				"OPEN", "#4DB389",
 				"WATCH", "#F2D14C",
 				"CRITICAL", "#E5484D",

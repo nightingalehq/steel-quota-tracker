@@ -51,11 +51,11 @@
                       "Entity": "Quota"
                     }
                   },
-                  "Property": "Volume"
+                  "Property": "Volume (kg)"
                 }
               },
-              "queryRef": "Quota.Volume",
-              "nativeQueryRef": "Volume"
+              "queryRef": "Quota.Volume (kg)",
+              "nativeQueryRef": "Volume (kg)"
             },
             {
               "field": {
@@ -65,11 +65,11 @@
                       "Entity": "Quota"
                     }
                   },
-                  "Property": "Balance"
+                  "Property": "Balance (kg)"
                 }
               },
-              "queryRef": "Quota.Balance",
-              "nativeQueryRef": "Balance"
+              "queryRef": "Quota.Balance (kg)",
+              "nativeQueryRef": "Balance (kg)"
             },
             {
               "field": {
@@ -93,11 +93,11 @@
                       "Entity": "Quota"
                     }
                   },
-                  "Property": "Status"
+                  "Property": "Quota Status"
                 }
               },
-              "queryRef": "Quota.Status",
-              "nativeQueryRef": "Status"
+              "queryRef": "Quota.Quota Status",
+              "nativeQueryRef": "Quota Status"
             },
             {
               "field": {
@@ -168,7 +168,7 @@
             }
           },
           "selector": {
-            "metadata": "Quota.Status"
+            "metadata": "Quota.Quota Status"
           }
         }
       ]

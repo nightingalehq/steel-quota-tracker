@@ -67,3 +67,11 @@ def test_platform_file_is_schema_checked(tmp_path):
     assert check(tmp_path) == []
     write(tmp_path / "Demo.Report/.platform", {k: v for k, v in good.items() if k != "metadata"})
     assert any(".platform" in e and "metadata" in e for e in check(tmp_path))
+
+
+def test_measure_and_column_with_same_name_reported(tmp_path):
+    make_valid(tmp_path)
+    t = tmp_path / "Demo.SemanticModel/definition/tables/Quota.tmdl"
+    t.write_text(t.read_text() + "\n\tcolumn balance\n\t\tdataType: double\n\t\tsourceColumn: balance\n")
+    errs = check(tmp_path)
+    assert any("Quota" in e and "Balance" in e and "balance" in e and "case-insensitive" in e for e in errs)

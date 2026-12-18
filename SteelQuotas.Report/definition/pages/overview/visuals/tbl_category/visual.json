@@ -37,11 +37,11 @@
                       "Entity": "Quota"
                     }
                   },
-                  "Property": "Status"
+                  "Property": "Quota Status"
                 }
               },
-              "queryRef": "Quota.Status",
-              "nativeQueryRef": "Status"
+              "queryRef": "Quota.Quota Status",
+              "nativeQueryRef": "Quota Status"
             },
             {
               "field": {
@@ -126,7 +126,7 @@
             }
           },
           "selector": {
-            "metadata": "Quota.Status"
+            "metadata": "Quota.Quota Status"
           }
         }
       ]

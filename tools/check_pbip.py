@@ -73,6 +73,28 @@ def parse_tmdl_tables(model_def: Path) -> dict[str, set[str]]:
     return tables
 
 
+def duplicate_names(model_def: Path) -> list[str]:
+    """Columns and measures of one table that differ only by case (Power BI names are case-insensitive)."""
+    problems = []
+    for f in sorted((model_def / "tables").glob("*.tmdl")):
+        seen: dict[str, str] = {}
+        table = f.stem
+        for line in f.read_text("utf-8").splitlines():
+            m = re.match(r"^table\s+(.+?)\s*$", line)
+            if m:
+                table = _unq(m.group(1))
+            m = re.match(r"^(?:\t|    )(column|measure)\s+('(?:[^']|'')+'|[^\s=]+)", line)
+            if not m:
+                continue
+            name = _unq(m.group(2))
+            if name.lower() in seen:
+                problems.append(
+                    f"{table}: '{seen[name.lower()]}' and '{name}' clash (names are case-insensitive)"
+                )
+            seen[name.lower()] = name
+    return problems
+
+
 def _field_refs(node, out: set[tuple[str, str]]) -> None:
     if isinstance(node, dict):
         ent = node.get("Expression", {}).get("SourceRef", {}).get("Entity") if isinstance(
@@ -97,6 +119,7 @@ def _check_model(sm: Path, root: Path, errors: list[str]) -> dict[str, set[str]]
     for f in sorted((mdef / "tables").glob("*.tmdl")):
         if re.search(r"https?://", f.read_text("utf-8")):
             errors.append(f"{f.relative_to(root)}: hard-coded URL in a table; source data through DataPath")
+    errors += [f"{sm.relative_to(root)}: {p}" for p in duplicate_names(mdef)]
     rels = mdef / "relationships.tmdl"
     if rels.exists():
         for line in rels.read_text("utf-8").splitlines():

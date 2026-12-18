@@ -31,7 +31,7 @@ def check_data(data_dir: Path) -> list[str]:
             rows = sum(1 for _ in reader)
         if header != cols:
             errors.append(f"{name}: columns {header} != expected {cols}")
-        if rows == 0:
+        if rows == 0 and name != "quota_transfers.csv":
             errors.append(f"{name}: no data rows")
     status = data_dir / "run_status.json"
     if not status.exists():

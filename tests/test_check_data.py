@@ -38,3 +38,11 @@ def test_secret_like_text_reported(tmp_path):
     p = good(tmp_path) / "run_status.json"
     p.write_text(p.read_text().replace('"ok"', '"client_secret": "x", "ok"', 1))
     assert any("secret" in e for e in check_data(tmp_path))
+
+
+def test_empty_transfers_file_is_allowed(tmp_path):
+    from collect.validate import SCHEMA
+
+    p = good(tmp_path) / "quota_transfers.csv"
+    p.write_text(",".join(SCHEMA["quota_transfers"]) + "\n")
+    assert check_data(tmp_path) == []

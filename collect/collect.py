@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 
 from collect.categories import load_categories, load_category_map
-from collect.discover import discover
+from collect.discover import discover, missing_order_numbers
 from collect.normalise import to_tables
 from collect.ttapi import get_token
 from collect.validate import SCHEMA, validate
@@ -64,6 +64,11 @@ def run(
     pages = [p for ps in found.values() for p in ps]
     tables = to_tables(pages, category_map if category_map is not None else load_category_map())
     result = validate(tables, previous)
+    gone = missing_order_numbers(
+        {d["order_number"] for d in tables["quota_definitions"]},
+        {r["order_number"] for r in previous["quota_definitions"]},
+    )
+    warnings += [f"{n}: order number missing from this run (was present last run)" for n in sorted(gone)]
 
     status = {
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),

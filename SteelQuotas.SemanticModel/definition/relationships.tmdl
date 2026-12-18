@@ -1,6 +1,7 @@
 relationship origin_quota
 	fromColumn: Origin.order_number
 	toColumn: Quota.order_number
+	crossFilteringBehavior: bothDirections
 
 relationship commodity_quota
 	fromColumn: Commodity.order_number

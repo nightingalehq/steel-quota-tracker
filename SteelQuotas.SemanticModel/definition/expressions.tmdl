@@ -1,5 +1,4 @@
 expression DataPath = "https://raw.githubusercontent.com/nightingalehq/steel-quota-tracker/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	queryGroup: Parameters
 
 /// Reads a file from DataPath. A URL uses RelativePath so the Power BI service can refresh it;
 /// anything else is treated as a local folder path ending in a backslash.
@@ -9,7 +8,6 @@ expression GetBinary = ```
 		then Web.Contents(DataPath, [RelativePath = name])
 		else File.Contents(DataPath & name)
 		```
-	queryGroup: Functions
 
 expression GetCsv = ```
 		(name as text) as table =>
@@ -20,21 +18,21 @@ expression GetCsv = ```
 		in
 			Blanks
 		```
-	queryGroup: Functions
 
 /// Live tariff measures for one commodity code from the UK Trade Tariff API (anonymous, UK-wide).
 expression GetTariffMeasures = ```
 		(code as text) as table =>
 		let
-			Response = Json.Document(
-				Web.Contents(
-					"https://www.trade-tariff.service.gov.uk",
-					[
-						RelativePath = "api/v2/commodities/" & code,
-						Headers = [Accept = "application/vnd.uktt.v2"]
-					]
-				)
+			Raw = Web.Contents(
+				"https://www.trade-tariff.service.gov.uk",
+				[
+					RelativePath = "api/v2/commodities/" & code,
+					Headers = [Accept = "application/vnd.uktt.v2"],
+					ManualStatusHandling = {404, 429}
+				]
 			),
+			// An end-dated code (404) or a rate limit (429) yields no rows instead of failing the refresh.
+			Response = if Value.Metadata(Raw)[Response.Status] = 200 then Json.Document(Raw) else [included = {}],
 			Included = Response[included],
 			Wanted = {"103", "122", "123", "695", "551", "552", "553", "554"},
 			Measures = List.Select(
@@ -78,4 +76,3 @@ expression GetTariffMeasures = ```
 		in
 			Result
 		```
-	queryGroup: Functions

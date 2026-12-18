@@ -1,7 +1,7 @@
 table Quota
 
 	/// Total quota volume (kg).
-	measure Volume = SUM ( Quota[initial_volume] )
+	measure Volume = CALCULATE ( SUM ( Quota[initial_volume] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
 
@@ -13,7 +13,7 @@ table Quota
 		formatString: #,##0
 		displayFolder: Burn-down
 
-	measure Balance = SUM ( Quota[balance] )
+	measure Balance = CALCULATE ( SUM ( Quota[balance] ), Quota[unit] = "Kilogram (kg)" )
 		formatString: #,##0
 		displayFolder: Quota
 
@@ -39,7 +39,7 @@ table Quota
 			RETURN
 				SWITCH (
 					TRUE (),
-					ISBLANK ( pct ), BLANK (),
+					ISBLANK ( pct ), IF ( COUNTROWS ( Quota ) > 0, "n/a" ),
 					[Balance] <= 0, "EXHAUSTED",
 					pct >= [Critical At], "CRITICAL",
 					pct >= [Watch At], "WATCH",
@@ -104,7 +104,7 @@ table Quota
 		formatString: dd mmm yyyy
 		displayFolder: Data health
 
-	measure 'Last Run OK' = IF ( MAX ( RunStatus[ok] ), "OK", "FAILED" )
+	measure 'Last Run OK' = IF ( SELECTEDVALUE ( RunStatus[ok], FALSE () ), "OK", "FAILED" )
 		displayFolder: Data health
 
 	measure 'Rows Last Run' = SUM ( RunStatus[quota_definitions] )

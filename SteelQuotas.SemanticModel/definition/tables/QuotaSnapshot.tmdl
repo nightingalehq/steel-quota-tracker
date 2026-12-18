@@ -25,6 +25,7 @@ table QuotaSnapshot
 				let
 					Source = GetCsv("history/quota_snapshots.csv"),
 					Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"sid", Int64.Type}, {"balance", type number}}, "en-US"),
-					CurrentOnly = Table.SelectRows(Typed, each List.Contains(Quota[sid], [sid]))
+					Current = List.Transform(GetCsv("quota_definitions.csv")[sid], each Int64.From(_)),
+				CurrentOnly = Table.SelectRows(Typed, each List.Contains(Current, [sid]))
 				in
 					CurrentOnly

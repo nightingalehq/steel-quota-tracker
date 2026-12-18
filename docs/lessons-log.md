@@ -14,5 +14,11 @@ Short entries by area: what went wrong, how to spot it, the fix.
 - `themeCollection.customTheme.reportVersionAtImport` is an object (`visual`, `page`, `report`) in report schema 3.x, not a string.
 - Desktop could not be run while authoring. Anything not covered by `tools/check_pbip.py` still needs opening in Desktop.
 
+- A partition may reference other queries or touch a data source, not both (Formula.Firewall). `QuotaSnapshot` and `TariffMeasure` therefore read what they need inline with `GetCsv`.
+- Do not use `MAX` on a boolean column in DAX; use `SELECTEDVALUE`.
+- A relationship that must filter the "one" side from the "many" side needs `crossFilteringBehavior: bothDirections` (Origin to Quota).
+- `quota_transfers` is empty at each quarter start; validation must not treat that as a drop.
+- `Web.Contents` with `ManualStatusHandling = {404, 429}` stops one bad code failing the whole refresh, at the cost of silently missing rows on a 429.
+
 ## CI
 - `gitleaks-action` needs a licence for org repos; we run the pinned CLI instead.

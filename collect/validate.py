@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 MAX_DROP = 0.20
+# Transfer events only appear weeks into each quarter, so a quarterly reset legitimately empties them.
+SEASONAL = {"quota_transfers"}
 
 SCHEMA = {
     "quota_definitions": [
@@ -33,7 +35,7 @@ def validate(new: dict[str, list[dict]], previous: dict[str, list[dict]] | None)
         for col in cols:
             if rows and any(col not in r for r in rows):
                 res.errors.append(f"{table}: missing column '{col}'")
-        if previous and previous.get(table):
+        if previous and previous.get(table) and table not in SEASONAL:
             before, after = len(previous[table]), len(rows)
             if (before - after) / before > MAX_DROP:
                 res.errors.append(f"{table}: row count drop {before} -> {after} exceeds 20%")

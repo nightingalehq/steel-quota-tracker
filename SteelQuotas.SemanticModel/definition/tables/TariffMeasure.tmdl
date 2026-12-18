@@ -54,7 +54,7 @@ table TariffMeasure
 		mode: import
 		source =
 				let
-					Codes = List.Distinct(Commodity[commodity_code]),
+					Codes = List.Distinct(GetCsv("quota_commodities.csv")[commodity_code]),
 					Tables = List.Transform(Codes, each GetTariffMeasures(_)),
 					Combined = Table.Combine(Tables)
 				in

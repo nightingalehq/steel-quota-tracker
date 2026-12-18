@@ -62,3 +62,22 @@ def test_run_status_records_counts_and_as_of(tmp_path):
     st = status(tmp_path)
     assert st["as_of"] == "2026-12-18" and st["row_counts"]["quota_definitions"] == 5
     assert st["ok"] is True and st["previous_row_counts"] == {}
+
+
+class DropStub(Stub):
+    """Like Stub but hides some order numbers' definitions from the response."""
+
+    def __init__(self, drop, **kw):
+        super().__init__(**kw)
+        self.drop = set(drop)
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        body = super().get(url, params, headers, timeout).json()
+        body = {**body, "data": [d for d in body["data"] if d["attributes"]["quota_order_number_id"] not in self.drop]}
+        return Resp(body)
+
+
+def test_vanished_order_number_is_warned_about(tmp_path):
+    run(date(2026, 12, 17), tmp_path, Stub(), None, None)
+    assert run(date(2026, 12, 18), tmp_path, DropStub(["058673"]), None, None) == 0
+    assert any("058673" in w and "missing" in w for w in status(tmp_path)["warnings"])

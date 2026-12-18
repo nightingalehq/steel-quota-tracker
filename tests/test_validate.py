@@ -64,3 +64,9 @@ def test_duplicate_sid_fails():
     new = tables()
     new["quota_definitions"].append(dict(new["quota_definitions"][0]))
     assert not validate(new, None).ok
+
+
+def test_quarter_rollover_with_no_transfers_is_not_a_failure():
+    prev, new = tables(), tables()
+    new["quota_transfers"] = []  # transfers only arrive ~4 weeks into a quarter
+    assert prev["quota_transfers"] and validate(new, prev).ok

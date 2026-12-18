@@ -44,6 +44,8 @@ quotas, not market prices.
   repo's own checks, but open the project in Desktop to confirm it loads and the visuals look right.
 - `reference/categories.csv` is our own mapping of order numbers to categories and needs owner review.
 - Roboto must be installed on the viewing machine; the Power BI service falls back to a default font.
-- Live tariff refresh makes about 180 anonymous API calls.
+- Live tariff refresh makes about 180 anonymous API calls. The `TariffMeasure` query reads codes from the data
+  repo and calls gov.uk, so Power BI may ask you to set both data sources to the *Public* privacy level (or ignore
+  privacy levels for this file). A 404 or 429 for one code gives no rows for that code rather than failing the refresh.
 
 See `docs/superpowers/specs/` for the design, `docs/adr/` for decisions and `AGENTS.md` for working with AI agents.

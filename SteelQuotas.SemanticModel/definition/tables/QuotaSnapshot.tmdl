@@ -1,0 +1,30 @@
+table QuotaSnapshot
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column sid
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: sid
+
+	column balance
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: balance
+
+	partition QuotaSnapshot = m
+		mode: import
+		source =
+				let
+					Source = GetCsv("history/quota_snapshots.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"sid", Int64.Type}, {"balance", type number}}, "en-US"),
+					CurrentOnly = Table.SelectRows(Typed, each List.Contains(Quota[sid], [sid]))
+				in
+					CurrentOnly

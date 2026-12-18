@@ -1,0 +1,81 @@
+expression DataPath = "https://raw.githubusercontent.com/nightingalehq/steel-quota-tracker/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	queryGroup: Parameters
+
+/// Reads a file from DataPath. A URL uses RelativePath so the Power BI service can refresh it;
+/// anything else is treated as a local folder path ending in a backslash.
+expression GetBinary = ```
+		(name as text) as binary =>
+		if Text.StartsWith(DataPath, "http")
+		then Web.Contents(DataPath, [RelativePath = name])
+		else File.Contents(DataPath & name)
+		```
+	queryGroup: Functions
+
+expression GetCsv = ```
+		(name as text) as table =>
+		let
+			Raw = Csv.Document(GetBinary(name), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+			Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted))
+		in
+			Blanks
+		```
+	queryGroup: Functions
+
+/// Live tariff measures for one commodity code from the UK Trade Tariff API (anonymous, UK-wide).
+expression GetTariffMeasures = ```
+		(code as text) as table =>
+		let
+			Response = Json.Document(
+				Web.Contents(
+					"https://www.trade-tariff.service.gov.uk",
+					[
+						RelativePath = "api/v2/commodities/" & code,
+						Headers = [Accept = "application/vnd.uktt.v2"]
+					]
+				)
+			),
+			Included = Response[included],
+			Wanted = {"103", "122", "123", "695", "551", "552", "553", "554"},
+			Measures = List.Select(
+				Included,
+				each [type] = "measure" and [attributes][import] = true
+					and List.Contains(Wanted, [relationships][measure_type][data][id])
+			),
+			Types = List.Select(Included, each [type] = "measure_type"),
+			Areas = List.Select(Included, each [type] = "geographical_area"),
+			Duties = List.Select(Included, each [type] = "duty_expression"),
+			Lookup = (items as list, id as nullable text) as nullable record =>
+				List.First(List.Select(items, each [id] = id), null),
+			Rows = List.Transform(
+				Measures,
+				(m) =>
+					let
+						mt = Lookup(Types, m[relationships][measure_type][data][id]),
+						ga = Lookup(Areas, m[relationships][geographical_area][data][id]),
+						de = Lookup(Duties, try m[relationships][duty_expression][data][id] otherwise null)
+					in
+						[
+							commodity_code = code,
+							measure_id = m[id],
+							order_number = try m[relationships][order_number][data][id] otherwise null,
+							measure_type_id = if mt = null then null else mt[id],
+							measure_type = if mt = null then null else mt[attributes][description],
+							origin_id = if ga = null then null else ga[id],
+							origin = if ga = null then null else ga[attributes][description],
+							duty = if de = null then null else de[attributes][base],
+							vat = m[attributes][vat],
+							valid_from = m[attributes][effective_start_date]
+						]
+			),
+			Result = Table.FromRecords(
+				Rows,
+				type table [commodity_code = text, measure_id = text, order_number = nullable text, measure_type_id = nullable text,
+					measure_type = nullable text, origin_id = nullable text, origin = nullable text,
+					duty = nullable text, vat = nullable logical, valid_from = nullable text],
+				MissingField.UseNull
+			)
+		in
+			Result
+		```
+	queryGroup: Functions

@@ -1,0 +1,69 @@
+table RunStatus
+
+	column run_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_at
+
+	column as_of
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column ok
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: ok
+
+	column auth_mode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: auth_mode
+
+	column order_numbers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_numbers
+
+	column quota_definitions
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: quota_definitions
+
+	column previous_definitions
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: previous_definitions
+
+	column warnings
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: warnings
+
+	column errors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: errors
+
+	partition RunStatus = m
+		mode: import
+		source =
+				let
+					Json = Json.Document(GetBinary("run_status.json")),
+					Row = #table(
+						type table [run_at = text, as_of = date, ok = logical, auth_mode = text, order_numbers = Int64.Type,
+							quota_definitions = Int64.Type, previous_definitions = Int64.Type, warnings = Int64.Type, errors = Int64.Type],
+						{{
+							Json[run_at], Date.FromText(Json[as_of]), Json[ok], Json[auth_mode], Json[order_numbers],
+							Json[row_counts][quota_definitions], Record.FieldOrDefault(Json[previous_row_counts], "quota_definitions", 0),
+							List.Count(Json[warnings]), List.Count(Json[errors])
+						}}
+					)
+				in
+					Row

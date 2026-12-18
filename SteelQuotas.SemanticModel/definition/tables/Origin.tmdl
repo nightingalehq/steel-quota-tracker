@@ -1,0 +1,30 @@
+table Origin
+
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column geo_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: geo_id
+
+	column geo_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: geo_name
+
+	column excluded_geo_ids
+		dataType: string
+		summarizeBy: none
+		sourceColumn: excluded_geo_ids
+
+	partition Origin = m
+		mode: import
+		source =
+				let
+					Source = GetCsv("quota_origins.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"order_number", type text}, {"geo_id", type text}, {"geo_name", type text}, {"excluded_geo_ids", type text}})
+				in
+					Typed

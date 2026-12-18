@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "NightingaleSteel.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "2.13.0",
+        "page": "2.1.0",
+        "report": "3.3.0"
+      }
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "NightingaleSteel.json",
+          "path": "NightingaleSteel.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "steel_coils_truck.jpg",
+          "path": "steel_coils_truck.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "steel_coils_colour.jpg",
+          "path": "steel_coils_colour.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "steel_mill.jpg",
+          "path": "steel_mill.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ]
+}

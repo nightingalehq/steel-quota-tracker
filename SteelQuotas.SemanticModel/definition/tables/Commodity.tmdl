@@ -1,0 +1,25 @@
+table Commodity
+
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column commodity_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: commodity_code
+
+	column description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: description
+
+	partition Commodity = m
+		mode: import
+		source =
+				let
+					Source = GetCsv("quota_commodities.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"order_number", type text}, {"commodity_code", type text}, {"description", type text}})
+				in
+					Typed

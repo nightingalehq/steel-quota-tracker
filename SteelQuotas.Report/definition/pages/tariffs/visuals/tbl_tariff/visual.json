@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "tbl_tariff",
+  "position": {
+    "x": 24,
+    "y": 160,
+    "z": 7,
+    "width": 1232,
+    "height": 520,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "commodity_code"
+                }
+              },
+              "queryRef": "TariffMeasure.commodity_code",
+              "nativeQueryRef": "commodity_code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "measure_type"
+                }
+              },
+              "queryRef": "TariffMeasure.measure_type",
+              "nativeQueryRef": "measure_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "origin"
+                }
+              },
+              "queryRef": "TariffMeasure.origin",
+              "nativeQueryRef": "origin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "duty"
+                }
+              },
+              "queryRef": "TariffMeasure.duty",
+              "nativeQueryRef": "duty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "order_number"
+                }
+              },
+              "queryRef": "TariffMeasure.order_number",
+              "nativeQueryRef": "order_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TariffMeasure"
+                    }
+                  },
+                  "Property": "valid_from"
+                }
+              },
+              "queryRef": "TariffMeasure.valid_from",
+              "nativeQueryRef": "valid_from"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "drillFilterOtherVisuals": true
+  }
+}

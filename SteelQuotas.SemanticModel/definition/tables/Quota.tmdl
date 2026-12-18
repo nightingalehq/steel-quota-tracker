@@ -1,0 +1,199 @@
+table Quota
+
+	/// Total quota volume (kg).
+	measure Volume = SUM ( Quota[initial_volume] )
+		formatString: #,##0
+		displayFolder: Quota
+
+	measure Quotas = COUNTROWS ( Quota )
+		formatString: 0
+		displayFolder: Quota
+
+	measure 'Snapshot Balance' = SUM ( QuotaSnapshot[balance] )
+		formatString: #,##0
+		displayFolder: Burn-down
+
+	measure Balance = SUM ( Quota[balance] )
+		formatString: #,##0
+		displayFolder: Quota
+
+	measure Used = [Volume] - [Balance]
+		formatString: #,##0
+		displayFolder: Quota
+
+	/// Can be negative when a carry-over transfer leaves the balance above the initial volume.
+	measure '% Used' = DIVIDE ( [Used], [Volume] )
+		formatString: 0.0%
+		displayFolder: Quota
+
+	measure 'Watch At' = LOOKUPVALUE ( Threshold[MinPctUsed], Threshold[Level], "WATCH" )
+		formatString: 0%
+		displayFolder: Status
+
+	measure 'Critical At' = LOOKUPVALUE ( Threshold[MinPctUsed], Threshold[Level], "CRITICAL" )
+		formatString: 0%
+		displayFolder: Status
+
+	measure Status =
+			VAR pct = [% Used]
+			RETURN
+				SWITCH (
+					TRUE (),
+					ISBLANK ( pct ), BLANK (),
+					[Balance] <= 0, "EXHAUSTED",
+					pct >= [Critical At], "CRITICAL",
+					pct >= [Watch At], "WATCH",
+					"OPEN"
+				)
+		displayFolder: Status
+
+	/// Status colours are deliberately separate from the brand palette.
+	measure 'Status Colour' =
+			SWITCH (
+				[Status],
+				"OPEN", "#4DB389",
+				"WATCH", "#F2D14C",
+				"CRITICAL", "#E5484D",
+				"EXHAUSTED", "#8A8D99",
+				"#8A8D99"
+			)
+		displayFolder: Status
+
+	measure 'Quotas Critical' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "CRITICAL" )
+		formatString: 0
+		displayFolder: Status
+
+	measure 'Quotas Exhausted' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "EXHAUSTED" )
+		formatString: 0
+		displayFolder: Status
+
+	measure 'Quotas Watch' = CALCULATE ( COUNTROWS ( Quota ), Quota[status] = "WATCH" )
+		formatString: 0
+		displayFolder: Status
+
+	measure Origins = DISTINCTCOUNT ( Origin[geo_id] )
+		formatString: 0
+		displayFolder: Quota
+
+	measure 'Origin Summary' =
+			VAR c = [Quotas Critical]
+			VAR e = [Quotas Exhausted]
+			VAR w = [Quotas Watch]
+			RETURN
+				COALESCE (
+					IF ( e > 0, e & " exhausted" ) & IF ( c > 0, IF ( e > 0, " · " ) & c & " critical" ) &
+						IF ( w > 0, IF ( e + c > 0, " · " ) & w & " watch" ),
+					"all open"
+				) & " of " & [Origins] & " origins"
+		displayFolder: Status
+
+	/// Straight-line burn-down from daily snapshots. Blank until 7 snapshots exist.
+	measure 'Days to Exhaustion' =
+			VAR points = DISTINCTCOUNT ( QuotaSnapshot[date] )
+			VAR d0 = MIN ( QuotaSnapshot[date] )
+			VAR d1 = MAX ( QuotaSnapshot[date] )
+			VAR b0 = CALCULATE ( SUM ( QuotaSnapshot[balance] ), QuotaSnapshot[date] = d0 )
+			VAR b1 = CALCULATE ( SUM ( QuotaSnapshot[balance] ), QuotaSnapshot[date] = d1 )
+			VAR perDay = DIVIDE ( b0 - b1, d1 - d0 )
+			RETURN
+				IF ( points < 7 || perDay <= 0, BLANK (), DIVIDE ( b1, perDay ) )
+		formatString: 0
+		displayFolder: Burn-down
+
+	measure 'Data As Of' = MAX ( RunStatus[as_of] )
+		formatString: dd mmm yyyy
+		displayFolder: Data health
+
+	measure 'Last Run OK' = IF ( MAX ( RunStatus[ok] ), "OK", "FAILED" )
+		displayFolder: Data health
+
+	measure 'Rows Last Run' = SUM ( RunStatus[quota_definitions] )
+		formatString: #,##0
+		displayFolder: Data health
+
+	column sid
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: sid
+
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column initial_volume
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: initial_volume
+
+	column balance
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: balance
+
+	column used
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: used
+
+	column pct_used
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: pct_used
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit
+
+	column valid_from
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column last_allocation_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: last_allocation_date
+
+	partition Quota = m
+		mode: import
+		source =
+				let
+					Source = GetCsv("quota_definitions.csv"),
+					Typed = Table.TransformColumnTypes(
+						Source,
+						{
+							{"sid", Int64.Type}, {"order_number", type text}, {"category", type text},
+							{"initial_volume", type number}, {"balance", type number}, {"used", type number},
+							{"pct_used", type number}, {"status", type text}, {"unit", type text},
+							{"valid_from", type date}, {"valid_to", type date}, {"last_allocation_date", type date}
+						},
+						"en-US"
+					)
+				in
+					Typed

@@ -1,0 +1,35 @@
+table Category
+
+	column category_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column category_label
+		dataType: string
+		sortByColumn: sort_order
+		summarizeBy: none
+		sourceColumn: category_label
+
+	column category_name
+		dataType: string
+		sortByColumn: sort_order
+		summarizeBy: none
+		sourceColumn: category_name
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition Category = m
+		mode: import
+		source =
+			let
+				Source = GetCsv("categories.csv"),
+				Typed = Table.TransformColumnTypes(Source, {{"category_id", type text}, {"category_name", type text}, {"sort_order", Int64.Type}}),
+				Labelled = Table.AddColumn(Typed, "category_label", each "Cat " & [category_id] & " · " & [category_name], type text)
+			in
+				Labelled

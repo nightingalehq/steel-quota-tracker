@@ -1,0 +1,61 @@
+table TariffMeasure
+
+	column commodity_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: commodity_code
+
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column measure_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: measure_id
+
+	column measure_type_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: measure_type_id
+
+	column measure_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: measure_type
+
+	column origin_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origin_id
+
+	column origin
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origin
+
+	column duty
+		dataType: string
+		summarizeBy: none
+		sourceColumn: duty
+
+	column vat
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: vat
+
+	column valid_from
+		dataType: string
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	partition TariffMeasure = m
+		mode: import
+		source =
+				let
+					Codes = List.Distinct(Commodity[commodity_code]),
+					Tables = List.Transform(Codes, each GetTariffMeasures(_)),
+					Combined = Table.Combine(Tables)
+				in
+					Combined

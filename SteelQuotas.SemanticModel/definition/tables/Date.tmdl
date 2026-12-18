@@ -1,0 +1,18 @@
+table Date
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	partition Date = m
+		mode: import
+		source =
+				let
+					First = List.Min(QuotaSnapshot[date]),
+					Last = Date.From(DateTime.LocalNow()),
+					Dates = List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)),
+					AsTable = Table.TransformColumnTypes(Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}), {{"Date", type date}})
+				in
+					AsTable

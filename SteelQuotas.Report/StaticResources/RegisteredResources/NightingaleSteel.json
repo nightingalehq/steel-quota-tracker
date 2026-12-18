@@ -1,0 +1,99 @@
+{
+  "name": "Nightingale Steel",
+  "dataColors": [
+    "#FFBA49",
+    "#DB6607",
+    "#4DB389",
+    "#8A8D99",
+    "#F2D14C",
+    "#E5484D",
+    "#6FA8DC",
+    "#B58DB6"
+  ],
+  "background": "#32333D",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#FFBA49",
+  "good": "#4DB389",
+  "neutral": "#F2D14C",
+  "bad": "#E5484D",
+  "maximum": "#FFBA49",
+  "center": "#8A8D99",
+  "minimum": "#DB6607",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Roboto",
+      "fontSize": 28,
+      "color": "#FFBA49"
+    },
+    "title": {
+      "fontFace": "Roboto",
+      "fontSize": 14,
+      "color": "#FFBA49"
+    },
+    "header": {
+      "fontFace": "Roboto",
+      "fontSize": 12,
+      "color": "#FFBA49"
+    },
+    "label": {
+      "fontFace": "Roboto",
+      "fontSize": 11,
+      "color": "#FFFFFF"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "fontFamily": "Roboto",
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#3E4050"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFBA49"
+              }
+            },
+            "fontFamily": "Roboto"
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#32333D"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

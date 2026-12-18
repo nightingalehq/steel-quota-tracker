@@ -1,0 +1,19 @@
+relationship origin_quota
+	fromColumn: Origin.order_number
+	toColumn: Quota.order_number
+
+relationship commodity_quota
+	fromColumn: Commodity.order_number
+	toColumn: Quota.order_number
+
+relationship quota_category
+	fromColumn: Quota.category
+	toColumn: Category.category_id
+
+relationship snapshot_quota
+	fromColumn: QuotaSnapshot.sid
+	toColumn: Quota.sid
+
+relationship snapshot_date
+	fromColumn: QuotaSnapshot.date
+	toColumn: Date.Date

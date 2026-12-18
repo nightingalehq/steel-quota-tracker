@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "footer",
+  "position": {
+    "x": 24,
+    "y": 690,
+    "z": 3,
+    "width": 1232,
+    "height": 24,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source: UK Trade Tariff service (trade-tariff.service.gov.uk), refreshed daily; may lag HMRC by up to 24 hours. Not customs, legal or financial advice. Contains public sector information licensed under the Open Government Licence v3.0.",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "8pt",
+                      "fontWeight": "normal",
+                      "color": "#B9BAC4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

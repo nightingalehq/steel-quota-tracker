@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "tbl_run",
+  "position": {
+    "x": 740,
+    "y": 192,
+    "z": 9,
+    "width": 516,
+    "height": 488,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RunStatus"
+                    }
+                  },
+                  "Property": "run_at"
+                }
+              },
+              "queryRef": "RunStatus.run_at",
+              "nativeQueryRef": "run_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RunStatus"
+                    }
+                  },
+                  "Property": "auth_mode"
+                }
+              },
+              "queryRef": "RunStatus.auth_mode",
+              "nativeQueryRef": "auth_mode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RunStatus"
+                    }
+                  },
+                  "Property": "order_numbers"
+                }
+              },
+              "queryRef": "RunStatus.order_numbers",
+              "nativeQueryRef": "order_numbers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RunStatus"
+                    }
+                  },
+                  "Property": "warnings"
+                }
+              },
+              "queryRef": "RunStatus.warnings",
+              "nativeQueryRef": "warnings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RunStatus"
+                    }
+                  },
+                  "Property": "errors"
+                }
+              },
+              "queryRef": "RunStatus.errors",
+              "nativeQueryRef": "errors"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "drillFilterOtherVisuals": true
+  }
+}

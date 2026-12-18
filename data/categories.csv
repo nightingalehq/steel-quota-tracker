@@ -1,0 +1,21 @@
+category_id,category_name,sort_order
+1,Hot-rolled sheet & strip,1
+4,Metallic coated sheet,2
+5,Organic coated sheet,3
+6,Tin mill products,4
+7,Quarto plate,5
+12A,Alloy merchant bars & light sections,6
+12B,Non-alloy merchant bars & light sections,7
+13,Rebar,8
+14,Stainless bars & light sections,9
+15,Stainless wire rod,10
+16,Non-alloy & other alloy wire rod,11
+17,"Angles, shapes & sections",12
+19,Railway material,13
+20,Gas pipes,14
+21,Hollow sections,15
+25A,Large welded tubes (1),16
+25B,Large welded tubes (2),17
+26,Other welded tubes,18
+27,Cold-finished bars,19
+28,Non-alloy wire,20

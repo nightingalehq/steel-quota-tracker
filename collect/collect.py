@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from collect.categories import load_category_map
+from collect.categories import load_categories, load_category_map
 from collect.discover import discover
 from collect.normalise import to_tables
 from collect.ttapi import get_token
@@ -80,6 +80,7 @@ def run(
     if result.ok:
         for table, cols in SCHEMA.items():
             _write_csv(out / f"{table}.csv", cols, tables[table])
+        _write_csv(out / "categories.csv", ["category_id", "category_name", "sort_order"], load_categories())
         _append_history(out, on, tables["quota_definitions"])
     (out / "run_status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     for msg in status["warnings"]:

@@ -1,0 +1,76 @@
+order_number,geo_id,geo_name,excluded_geo_ids
+058600,1013,European Union,
+058601,IN,India,
+058602,KR,South Korea,
+058603,1100,Countries other than Member States of the European Union,IN|KR
+058604,1013,European Union,
+058605,IN,India,
+058606,KR,South Korea,
+058607,VN,Vietnam,
+058608,1100,Countries other than Member States of the European Union,IN|KR|VN
+058609,1013,European Union,
+058636,1013,European Union,
+058637,KR,South Korea,
+058638,US,United States,
+058639,1100,Countries other than Member States of the European Union,KR|US
+058640,1013,European Union,
+058641,1100,Countries other than Member States of the European Union,
+058642,1013,European Union,
+058643,IN,India,
+058644,TR,Turkey,
+058645,1100,Countries other than Member States of the European Union,IN|TR
+058646,1013,European Union,
+058647,TR,Turkey,
+058648,1100,Countries other than Member States of the European Union,TR
+058649,1013,European Union,
+058650,JP,Japan,
+058651,KR,South Korea,
+058652,US,United States,
+058653,1100,Countries other than Member States of the European Union,JP|KR|US
+058654,1013,European Union,
+058655,JP,Japan,
+058656,KR,South Korea,
+058610,KR,South Korea,
+058611,1100,Countries other than Member States of the European Union,KR
+058612,1013,European Union,
+058613,JP,Japan,
+058614,KR,South Korea,
+058615,1100,Countries other than Member States of the European Union,JP|KR
+058616,1013,European Union,
+058617,KR,South Korea,
+058618,US,United States,
+058619,1100,Countries other than Member States of the European Union,KR|US
+058657,TR,Turkey,
+058658,1100,Countries other than Member States of the European Union,JP|KR|TR
+058659,1013,European Union,
+058660,CH,Switzerland,
+058661,TR,Turkey,
+058662,AE,United Arab Emirates,
+058663,US,United States,
+058664,1100,Countries other than Member States of the European Union,AE|CH|TR|US
+058665,1013,European Union,
+058666,TR,Turkey,
+058667,1100,Countries other than Member States of the European Union,TR
+058668,1013,European Union,
+058669,JP,Japan,
+058670,US,United States,
+058671,1100,Countries other than Member States of the European Union,JP|US
+058620,1013,European Union,
+058621,1100,Countries other than Member States of the European Union,
+058622,1013,European Union,
+058623,TR,Turkey,
+058624,1100,Countries other than Member States of the European Union,TR
+058625,1013,European Union,
+058626,TR,Turkey,
+058627,1100,Countries other than Member States of the European Union,TR
+058628,1013,European Union,
+058629,US,United States,
+058630,1100,Countries other than Member States of the European Union,US
+058631,1013,European Union,
+058632,KR,South Korea,
+058633,1100,Countries other than Member States of the European Union,KR
+058634,1013,European Union,
+058635,1100,Countries other than Member States of the European Union,
+058673,1013,European Union,
+058674,IN,India,
+058675,1100,Countries other than Member States of the European Union,IN

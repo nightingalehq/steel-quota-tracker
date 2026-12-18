@@ -1,0 +1,759 @@
+order_number,commodity_code,description
+058600,7211140000,"Other, of a thickness of 4,75 mm or more"
+058600,7208360000,Of a thickness exceeding 10 mm
+058600,7212600000,Clad
+058600,7226191000,Not further worked than hot-rolled
+058600,7225401500,Of high-speed steel
+058600,7211190000,Other
+058600,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058600,7225191000,Hot-rolled
+058600,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058600,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058600,7226919100,"Of a thickness of 4,75 mm or more"
+058600,7225301000,Of tool steel
+058600,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058600,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058600,7208270000,Of a thickness of less than 3 mm
+058600,7208390000,Of a thickness of less than 3 mm
+058600,7225409000,"Of a thickness of less than 4,75 mm"
+058600,7226912000,Of tool steel
+058600,7208540000,Of a thickness of less than 3 mm
+058600,7225303000,Of high-speed steel
+058600,7225309000,Other
+058600,7208539000,Other
+058600,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058600,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058600,7208250000,"Of a thickness of 4,75 mm or more"
+058600,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058600,7208529900,Less than 2 050 mm
+058600,7226919900,"Of a thickness of less than 4,75 mm"
+058601,7225309000,Other
+058601,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058601,7208540000,Of a thickness of less than 3 mm
+058601,7225409000,"Of a thickness of less than 4,75 mm"
+058601,7208390000,Of a thickness of less than 3 mm
+058601,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058601,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058601,7208360000,Of a thickness exceeding 10 mm
+058601,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058601,7208270000,Of a thickness of less than 3 mm
+058601,7225401500,Of high-speed steel
+058601,7225303000,Of high-speed steel
+058601,7211190000,Other
+058601,7208250000,"Of a thickness of 4,75 mm or more"
+058601,7226919100,"Of a thickness of 4,75 mm or more"
+058601,7208529900,Less than 2 050 mm
+058601,7211140000,"Other, of a thickness of 4,75 mm or more"
+058601,7226191000,Not further worked than hot-rolled
+058601,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058601,7226919900,"Of a thickness of less than 4,75 mm"
+058601,7208539000,Other
+058601,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058601,7225301000,Of tool steel
+058601,7226912000,Of tool steel
+058601,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058601,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058601,7225191000,Hot-rolled
+058601,7212600000,Clad
+058602,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058602,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058602,7208540000,Of a thickness of less than 3 mm
+058602,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058602,7211140000,"Other, of a thickness of 4,75 mm or more"
+058602,7208390000,Of a thickness of less than 3 mm
+058602,7225303000,Of high-speed steel
+058602,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058602,7226191000,Not further worked than hot-rolled
+058602,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058602,7226919900,"Of a thickness of less than 4,75 mm"
+058602,7208250000,"Of a thickness of 4,75 mm or more"
+058602,7212600000,Clad
+058602,7226919100,"Of a thickness of 4,75 mm or more"
+058602,7208539000,Other
+058602,7225301000,Of tool steel
+058602,7225191000,Hot-rolled
+058602,7225401500,Of high-speed steel
+058602,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058602,7208529900,Less than 2 050 mm
+058602,7208360000,Of a thickness exceeding 10 mm
+058602,7211190000,Other
+058602,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058602,7208270000,Of a thickness of less than 3 mm
+058602,7225309000,Other
+058602,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058602,7225409000,"Of a thickness of less than 4,75 mm"
+058602,7226912000,Of tool steel
+058603,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058603,7226191000,Not further worked than hot-rolled
+058603,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058603,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058603,7208539000,Other
+058603,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058603,7211190000,Other
+058603,7212600000,Clad
+058603,7208270000,Of a thickness of less than 3 mm
+058603,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058603,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058603,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058603,7226919900,"Of a thickness of less than 4,75 mm"
+058603,7225409000,"Of a thickness of less than 4,75 mm"
+058603,7225301000,Of tool steel
+058603,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058603,7225401500,Of high-speed steel
+058603,7208540000,Of a thickness of less than 3 mm
+058603,7225309000,Other
+058603,7211140000,"Other, of a thickness of 4,75 mm or more"
+058603,7208250000,"Of a thickness of 4,75 mm or more"
+058603,7208360000,Of a thickness exceeding 10 mm
+058603,7208529900,Less than 2 050 mm
+058603,7225191000,Hot-rolled
+058603,7208390000,Of a thickness of less than 3 mm
+058603,7226912000,Of tool steel
+058603,7225303000,Of high-speed steel
+058603,7226919100,"Of a thickness of 4,75 mm or more"
+058604,7212503000,Plated or coated with chromium or nickel
+058604,7225990000,Other
+058604,7212200000,Electrolytically plated or coated with zinc
+058604,7210490000,Other
+058604,7225910000,Electrolytically plated or coated with zinc
+058604,7225920000,Otherwise plated or coated with zinc
+058604,7212502000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058604,7210610000,Plated or coated with aluminium-zinc alloys
+058604,7226993000,Otherwise plated or coated with zinc
+058604,7226997000,Other
+058604,7212506100,Plated or coated with aluminium-zinc alloys
+058604,7210200000,"Plated or coated with lead, including terne-plate"
+058604,7210690000,Other
+058604,7226991000,Electrolytically plated or coated with zinc
+058604,7210410000,Corrugated
+058604,7210908000,Other
+058604,7212509000,Other
+058604,7212300000,Otherwise plated or coated with zinc
+058604,7212506900,Other
+058604,7212504000,Plated or coated with copper
+058605,7210690000,Other
+058605,7225910000,Electrolytically plated or coated with zinc
+058605,7212200000,Electrolytically plated or coated with zinc
+058605,7210610000,Plated or coated with aluminium-zinc alloys
+058605,7212502000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058605,7226991000,Electrolytically plated or coated with zinc
+058605,7210908000,Other
+058605,7225990000,Other
+058605,7212509000,Other
+058605,7210200000,"Plated or coated with lead, including terne-plate"
+058605,7226997000,Other
+058605,7212504000,Plated or coated with copper
+058605,7212300000,Otherwise plated or coated with zinc
+058605,7212506900,Other
+058605,7212506100,Plated or coated with aluminium-zinc alloys
+058605,7226993000,Otherwise plated or coated with zinc
+058605,7225920000,Otherwise plated or coated with zinc
+058605,7210490000,Other
+058605,7210410000,Corrugated
+058605,7212503000,Plated or coated with chromium or nickel
+058606,7212502000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058606,7226997000,Other
+058606,7210610000,Plated or coated with aluminium-zinc alloys
+058606,7212300000,Otherwise plated or coated with zinc
+058606,7225990000,Other
+058606,7225920000,Otherwise plated or coated with zinc
+058606,7226991000,Electrolytically plated or coated with zinc
+058606,7210410000,Corrugated
+058606,7226993000,Otherwise plated or coated with zinc
+058606,7225910000,Electrolytically plated or coated with zinc
+058606,7212504000,Plated or coated with copper
+058606,7210908000,Other
+058606,7212503000,Plated or coated with chromium or nickel
+058606,7210200000,"Plated or coated with lead, including terne-plate"
+058606,7212506100,Plated or coated with aluminium-zinc alloys
+058606,7210690000,Other
+058606,7212506900,Other
+058606,7210490000,Other
+058606,7212200000,Electrolytically plated or coated with zinc
+058606,7212509000,Other
+058607,7212504000,Plated or coated with copper
+058607,7212506900,Other
+058607,7212503000,Plated or coated with chromium or nickel
+058607,7225990000,Other
+058607,7212300000,Otherwise plated or coated with zinc
+058607,7212506100,Plated or coated with aluminium-zinc alloys
+058607,7226997000,Other
+058607,7210490000,Other
+058607,7226993000,Otherwise plated or coated with zinc
+058607,7212509000,Other
+058607,7210908000,Other
+058607,7210610000,Plated or coated with aluminium-zinc alloys
+058607,7210690000,Other
+058607,7226991000,Electrolytically plated or coated with zinc
+058607,7212200000,Electrolytically plated or coated with zinc
+058607,7210410000,Corrugated
+058607,7210200000,"Plated or coated with lead, including terne-plate"
+058607,7212502000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058607,7225910000,Electrolytically plated or coated with zinc
+058607,7225920000,Otherwise plated or coated with zinc
+058608,7225910000,Electrolytically plated or coated with zinc
+058608,7212503000,Plated or coated with chromium or nickel
+058608,7212200000,Electrolytically plated or coated with zinc
+058608,7212504000,Plated or coated with copper
+058608,7212506900,Other
+058608,7212502000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058608,7210200000,"Plated or coated with lead, including terne-plate"
+058608,7225920000,Otherwise plated or coated with zinc
+058608,7225990000,Other
+058608,7210610000,Plated or coated with aluminium-zinc alloys
+058608,7210690000,Other
+058608,7210908000,Other
+058608,7212300000,Otherwise plated or coated with zinc
+058608,7212509000,Other
+058608,7226993000,Otherwise plated or coated with zinc
+058608,7226991000,Electrolytically plated or coated with zinc
+058608,7210410000,Corrugated
+058608,7212506100,Plated or coated with aluminium-zinc alloys
+058608,7210490000,Other
+058608,7226997000,Other
+058609,7210708000,Other
+058609,7212408000,Other
+058636,7216321900,Other
+058636,7216331000,Of a height of 80 mm or more but not exceeding 180 mm
+058636,7216311000,Of a height of 80 mm or more but not exceeding 220 mm
+058636,7216339000,Of a height exceeding 180 mm
+058636,7216329100,With parallel flange faces
+058636,7216329900,Other
+058636,7216319000,Of a height exceeding 220 mm
+058636,7216321100,With parallel flange faces
+058637,7216311000,Of a height of 80 mm or more but not exceeding 220 mm
+058637,7216331000,Of a height of 80 mm or more but not exceeding 180 mm
+058637,7216321100,With parallel flange faces
+058637,7216329900,Other
+058637,7216319000,Of a height exceeding 220 mm
+058637,7216339000,Of a height exceeding 180 mm
+058637,7216329100,With parallel flange faces
+058637,7216321900,Other
+058638,7216329100,With parallel flange faces
+058638,7216329900,Other
+058638,7216321100,With parallel flange faces
+058638,7216321900,Other
+058638,7216339000,Of a height exceeding 180 mm
+058638,7216319000,Of a height exceeding 220 mm
+058638,7216311000,Of a height of 80 mm or more but not exceeding 220 mm
+058638,7216331000,Of a height of 80 mm or more but not exceeding 180 mm
+058639,7216311000,Of a height of 80 mm or more but not exceeding 220 mm
+058639,7216321900,Other
+058639,7216339000,Of a height exceeding 180 mm
+058639,7216331000,Of a height of 80 mm or more but not exceeding 180 mm
+058639,7216319000,Of a height exceeding 220 mm
+058639,7216329900,Other
+058639,7216329100,With parallel flange faces
+058639,7216321100,With parallel flange faces
+058640,7302102200,Of a weight per metre of 36 kg or more
+058640,7302105000,Other
+058640,7302102800,Of a weight per metre of less than 36 kg
+058641,7302105000,Other
+058641,7302102200,Of a weight per metre of 36 kg or more
+058641,7302102800,Of a weight per metre of less than 36 kg
+058642,7306307200,Plated or coated with zinc
+058642,7306304900,Other
+058642,7306304100,Plated or coated with zinc
+058642,7306307700,Other
+058643,7306307700,Other
+058643,7306307200,Plated or coated with zinc
+058643,7306304900,Other
+058643,7306304100,Plated or coated with zinc
+058644,7306307700,Other
+058644,7306307200,Plated or coated with zinc
+058644,7306304900,Other
+058644,7306304100,Plated or coated with zinc
+058645,7306307700,Other
+058645,7306304100,Plated or coated with zinc
+058645,7306304900,Other
+058645,7306307200,Plated or coated with zinc
+058646,7306619200,With a wall thickness not exceeding 2 mm
+058646,7306619900,With a wall thickness exceeding 2 mm
+058646,7306611000,Of stainless steel
+058647,7306611000,Of stainless steel
+058647,7306619200,With a wall thickness not exceeding 2 mm
+058647,7306619900,With a wall thickness exceeding 2 mm
+058648,7306619900,With a wall thickness exceeding 2 mm
+058648,7306611000,Of stainless steel
+058648,7306619200,With a wall thickness not exceeding 2 mm
+058649,7305110000,Longitudinally submerged arc welded
+058649,7305120000,"Other, longitudinally welded"
+058650,7305120000,"Other, longitudinally welded"
+058650,7305110000,Longitudinally submerged arc welded
+058651,7305120000,"Other, longitudinally welded"
+058651,7305110000,Longitudinally submerged arc welded
+058652,7305120000,"Other, longitudinally welded"
+058652,7305110000,Longitudinally submerged arc welded
+058653,7305110000,Longitudinally submerged arc welded
+058653,7305120000,"Other, longitudinally welded"
+058654,7305900000,Other
+058654,7305390000,Other
+058654,7305310000,Longitudinally welded
+058654,7305190000,Other
+058654,7305200000,Casing of a kind used in drilling for oil or gas
+058655,7305900000,Other
+058655,7305310000,Longitudinally welded
+058655,7305190000,Other
+058655,7305200000,Casing of a kind used in drilling for oil or gas
+058655,7305390000,Other
+058656,7305310000,Longitudinally welded
+058656,7305390000,Other
+058656,7305190000,Other
+058656,7305200000,Casing of a kind used in drilling for oil or gas
+058656,7305900000,Other
+058610,7212408000,Other
+058610,7210708000,Other
+058611,7210708000,Other
+058611,7212408000,Other
+058612,7210904000,Tinned and printed
+058612,7212109000,Other
+058612,7209189900,"Of a thickness of less than 0,35 mm"
+058612,7210128000,Other
+058612,7210701000,"Tinplate, varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058612,7210110000,"Of a thickness of 0,5 mm or more"
+058612,7210122000,Tinplate
+058612,7212101000,"Tinplate, not further worked than surface-treated"
+058612,7210500000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058612,7212402000,"Tinplate, not further worked than varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058613,7210500000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058613,7210128000,Other
+058613,7210110000,"Of a thickness of 0,5 mm or more"
+058613,7212402000,"Tinplate, not further worked than varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058613,7212109000,Other
+058613,7209189900,"Of a thickness of less than 0,35 mm"
+058613,7212101000,"Tinplate, not further worked than surface-treated"
+058613,7210701000,"Tinplate, varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058613,7210122000,Tinplate
+058613,7210904000,Tinned and printed
+058614,7209189900,"Of a thickness of less than 0,35 mm"
+058614,7212109000,Other
+058614,7210701000,"Tinplate, varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058614,7210122000,Tinplate
+058614,7212402000,"Tinplate, not further worked than varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058614,7212101000,"Tinplate, not further worked than surface-treated"
+058614,7210110000,"Of a thickness of 0,5 mm or more"
+058614,7210128000,Other
+058614,7210500000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058614,7210904000,Tinned and printed
+058615,7209189900,"Of a thickness of less than 0,35 mm"
+058615,7210122000,Tinplate
+058615,7212101000,"Tinplate, not further worked than surface-treated"
+058615,7210701000,"Tinplate, varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058615,7212402000,"Tinplate, not further worked than varnished; products, plated or coated with chromium oxides or with chromium and chromium oxides, varnished"
+058615,7210500000,Plated or coated with chromium oxides or with chromium and chromium oxides
+058615,7210904000,Tinned and printed
+058615,7212109000,Other
+058615,7210110000,"Of a thickness of 0,5 mm or more"
+058615,7210128000,Other
+058616,7225406000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058616,7225404000,Of a thickness exceeding 10 mm
+058616,7208902000,Perforated
+058616,7210903000,Clad
+058616,7208512000,Of a thickness exceeding 15 mm
+058616,7208519100,2 050 mm or more
+058616,7225401200,Of tool steel
+058616,7208908000,Other
+058616,7208519800,Less than 2 050 mm
+058617,7225404000,Of a thickness exceeding 10 mm
+058617,7210903000,Clad
+058617,7208902000,Perforated
+058617,7225401200,Of tool steel
+058617,7208519100,2 050 mm or more
+058617,7208908000,Other
+058617,7208519800,Less than 2 050 mm
+058617,7208512000,Of a thickness exceeding 15 mm
+058617,7225406000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058618,7225401200,Of tool steel
+058618,7208519800,Less than 2 050 mm
+058618,7225406000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058618,7208512000,Of a thickness exceeding 15 mm
+058618,7210903000,Clad
+058618,7208519100,2 050 mm or more
+058618,7208902000,Perforated
+058618,7208908000,Other
+058618,7225404000,Of a thickness exceeding 10 mm
+058619,7208519800,Less than 2 050 mm
+058619,7225406000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058619,7208512000,Of a thickness exceeding 15 mm
+058619,7210903000,Clad
+058619,7208902000,Perforated
+058619,7225401200,Of tool steel
+058619,7208908000,Other
+058619,7208519100,2 050 mm or more
+058619,7225404000,Of a thickness exceeding 10 mm
+058657,7305200000,Casing of a kind used in drilling for oil or gas
+058657,7305390000,Other
+058657,7305900000,Other
+058657,7305310000,Longitudinally welded
+058657,7305190000,Other
+058658,7305310000,Longitudinally welded
+058658,7305900000,Other
+058658,7305390000,Other
+058658,7305200000,Casing of a kind used in drilling for oil or gas
+058658,7305190000,Other
+058659,7306408000,Other
+058659,7306691000,Of stainless steel
+058659,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058659,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058659,7306502900,Other
+058659,7306290000,Other
+058659,7306900000,Other
+058659,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058659,7306508000,Other
+058659,7306301800,Other
+058659,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058659,7306190000,Other
+058659,7306699000,Other
+058660,7306408000,Other
+058660,7306502900,Other
+058660,7306290000,Other
+058660,7306691000,Of stainless steel
+058660,7306301800,Other
+058660,7306190000,Other
+058660,7306900000,Other
+058660,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058660,7306508000,Other
+058660,7306699000,Other
+058660,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058660,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058660,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058661,7306301800,Other
+058661,7306691000,Of stainless steel
+058661,7306502900,Other
+058661,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058661,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058661,7306290000,Other
+058661,7306699000,Other
+058661,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058661,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058661,7306508000,Other
+058661,7306900000,Other
+058661,7306190000,Other
+058661,7306408000,Other
+058662,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058662,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058662,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058662,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058662,7306301800,Other
+058662,7306408000,Other
+058662,7306699000,Other
+058662,7306900000,Other
+058662,7306502900,Other
+058662,7306190000,Other
+058662,7306508000,Other
+058662,7306691000,Of stainless steel
+058662,7306290000,Other
+058663,7306502900,Other
+058663,7306900000,Other
+058663,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058663,7306508000,Other
+058663,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058663,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058663,7306699000,Other
+058663,7306290000,Other
+058663,7306190000,Other
+058663,7306691000,Of stainless steel
+058663,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058663,7306408000,Other
+058663,7306301800,Other
+058664,7306502100,Cold-drawn or cold-rolled (cold-reduced)
+058664,7306408000,Other
+058664,7306308000,"Exceeding 168,3 mm but not exceeding 406,4 mm"
+058664,7306190000,Other
+058664,7306301800,Other
+058664,7306900000,Other
+058664,7306402000,Cold-drawn or cold-rolled (cold-reduced)
+058664,7306290000,Other
+058664,7306691000,Of stainless steel
+058664,7306699000,Other
+058664,7306502900,Other
+058664,7306301200,Cold-drawn or cold-rolled (cold-reduced)
+058664,7306508000,Other
+058665,7228109000,Other
+058665,7228504000,"Containing by weight 0,9 % or more but not more than 1,15 % of carbon, 0,5 % or more but not more than 2 % of chromium and, if present, not more than 0,5 % of molybdenum"
+058665,7228508000,Other
+058665,7215100000,"Of free-cutting steel, not further worked than cold-formed or cold-finished"
+058665,7215501100,Of rectangular (other than square) cross-section
+058665,7215501900,Other
+058665,7215508000,"Containing by weight 0,25 % or more of carbon"
+058665,7228506900,Less than 80 mm
+058665,7228502000,Of tool steel
+058666,7215508000,"Containing by weight 0,25 % or more of carbon"
+058666,7228109000,Other
+058666,7228502000,Of tool steel
+058666,7215501100,Of rectangular (other than square) cross-section
+058666,7228508000,Other
+058666,7215501900,Other
+058666,7228506900,Less than 80 mm
+058666,7215100000,"Of free-cutting steel, not further worked than cold-formed or cold-finished"
+058666,7228504000,"Containing by weight 0,9 % or more but not more than 1,15 % of carbon, 0,5 % or more but not more than 2 % of chromium and, if present, not more than 0,5 % of molybdenum"
+058667,7228504000,"Containing by weight 0,9 % or more but not more than 1,15 % of carbon, 0,5 % or more but not more than 2 % of chromium and, if present, not more than 0,5 % of molybdenum"
+058667,7228109000,Other
+058667,7215508000,"Containing by weight 0,25 % or more of carbon"
+058667,7228508000,Other
+058667,7228506900,Less than 80 mm
+058667,7215501100,Of rectangular (other than square) cross-section
+058667,7228502000,Of tool steel
+058667,7215501900,Other
+058667,7215100000,"Of free-cutting steel, not further worked than cold-formed or cold-finished"
+058668,7217305000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058668,7217103100,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058668,7217304100,Copper-coated
+058668,7217101000,"With a maximum cross-sectional dimension of less than 0,8 mm"
+058668,7217109000,"Containing by weight 0,6 % or more of carbon"
+058668,7217103900,Other
+058668,7217105000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058669,7217103900,Other
+058669,7217105000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058669,7217305000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058669,7217103100,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058669,7217304100,Copper-coated
+058669,7217101000,"With a maximum cross-sectional dimension of less than 0,8 mm"
+058669,7217109000,"Containing by weight 0,6 % or more of carbon"
+058670,7217109000,"Containing by weight 0,6 % or more of carbon"
+058670,7217305000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058670,7217105000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058670,7217103100,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058670,7217304100,Copper-coated
+058670,7217101000,"With a maximum cross-sectional dimension of less than 0,8 mm"
+058670,7217103900,Other
+058671,7217101000,"With a maximum cross-sectional dimension of less than 0,8 mm"
+058671,7217305000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058671,7217109000,"Containing by weight 0,6 % or more of carbon"
+058671,7217304100,Copper-coated
+058671,7217103900,Other
+058671,7217105000,"Containing by weight 0,25 % or more but less than 0,6 % of carbon"
+058671,7217103100,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058620,7228308900,Other
+058620,7228306900,Less than 80 mm
+058620,7228304100,Of circular cross-section of a diameter of 80 mm or more
+058620,7228306100,80 mm or more
+058620,7228701000,"Not further worked than hot-rolled, hot-drawn or extruded"
+058620,7228307000,"Of rectangular (other than square) cross-section, hot-rolled on four faces"
+058621,7228306100,80 mm or more
+058621,7228701000,"Not further worked than hot-rolled, hot-drawn or extruded"
+058621,7228304100,Of circular cross-section of a diameter of 80 mm or more
+058621,7228308900,Other
+058621,7228307000,"Of rectangular (other than square) cross-section, hot-rolled on four faces"
+058621,7228306900,Less than 80 mm
+058622,7216210000,L sections
+058622,7214993100,80 mm or more
+058622,7216409000,T sections
+058622,7216220000,T sections
+058622,7214911000,"Containing by weight less than 0,25 % of carbon"
+058622,7216100000,"U, I or H sections, not further worked than hot-rolled, hot-drawn or extruded, of a height of less than 80 mm"
+058622,7214997100,80 mm or more
+058622,7214919000,"Containing by weight 0,25 % or more of carbon"
+058622,7216509900,Other
+058622,7216401000,L sections
+058622,7215900000,Other
+058622,7216509100,Bulb flats
+058622,7214995000,Other
+058622,7214997900,Less than 80 mm
+058622,7214993900,Less than 80 mm
+058622,7214300000,"Other, of free-cutting steel"
+058622,7214999500,Other
+058622,7216501000,With a cross-section which is capable of being enclosed in a square the side of which is 80 mm
+058623,7214993100,80 mm or more
+058623,7214300000,"Other, of free-cutting steel"
+058623,7215900000,Other
+058623,7216501000,With a cross-section which is capable of being enclosed in a square the side of which is 80 mm
+058623,7214995000,Other
+058623,7214997900,Less than 80 mm
+058623,7214997100,80 mm or more
+058623,7214919000,"Containing by weight 0,25 % or more of carbon"
+058623,7214993900,Less than 80 mm
+058623,7216100000,"U, I or H sections, not further worked than hot-rolled, hot-drawn or extruded, of a height of less than 80 mm"
+058623,7216409000,T sections
+058623,7216401000,L sections
+058623,7216509900,Other
+058623,7216220000,T sections
+058623,7216509100,Bulb flats
+058623,7216210000,L sections
+058623,7214999500,Other
+058623,7214911000,"Containing by weight less than 0,25 % of carbon"
+058624,7215900000,Other
+058624,7216501000,With a cross-section which is capable of being enclosed in a square the side of which is 80 mm
+058624,7216100000,"U, I or H sections, not further worked than hot-rolled, hot-drawn or extruded, of a height of less than 80 mm"
+058624,7214911000,"Containing by weight less than 0,25 % of carbon"
+058624,7216220000,T sections
+058624,7214300000,"Other, of free-cutting steel"
+058624,7214997900,Less than 80 mm
+058624,7216509100,Bulb flats
+058624,7214919000,"Containing by weight 0,25 % or more of carbon"
+058624,7216409000,T sections
+058624,7214993900,Less than 80 mm
+058624,7214993100,80 mm or more
+058624,7216210000,L sections
+058624,7214995000,Other
+058624,7214999500,Other
+058624,7216401000,L sections
+058624,7214997100,80 mm or more
+058624,7216509900,Other
+058625,7214200000,"Containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling"
+058625,7214991000,Of a type used for concrete reinforcement
+058626,7214991000,Of a type used for concrete reinforcement
+058626,7214200000,"Containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling"
+058627,7214991000,Of a type used for concrete reinforcement
+058627,7214200000,"Containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling"
+058628,7222208100,"2,5 % or more of nickel"
+058628,7222201100,"2,5 % or more of nickel"
+058628,7222405000,Not further worked than cold-formed or cold-finished
+058628,7222208900,"Less than 2,5 % of nickel"
+058628,7222309700,Other
+058628,7222118900,"Less than 2,5 % of nickel"
+058628,7222305100,"2,5 % or more of nickel"
+058628,7222203900,"Less than 2,5 % of nickel"
+058628,7222111100,"2,5 % or more of nickel"
+058628,7222118100,"2,5 % or more of nickel"
+058628,7222111900,"Less than 2,5 % of nickel"
+058628,7222202100,"2,5 % or more of nickel"
+058628,7222201900,"Less than 2,5 % of nickel"
+058628,7222202900,"Less than 2,5 % of nickel"
+058628,7222203100,"2,5 % or more of nickel"
+058629,7222203100,"2,5 % or more of nickel"
+058629,7222201100,"2,5 % or more of nickel"
+058629,7222309700,Other
+058629,7222118900,"Less than 2,5 % of nickel"
+058629,7222111100,"2,5 % or more of nickel"
+058629,7222305100,"2,5 % or more of nickel"
+058629,7222202900,"Less than 2,5 % of nickel"
+058629,7222203900,"Less than 2,5 % of nickel"
+058629,7222201900,"Less than 2,5 % of nickel"
+058629,7222208900,"Less than 2,5 % of nickel"
+058629,7222111900,"Less than 2,5 % of nickel"
+058629,7222405000,Not further worked than cold-formed or cold-finished
+058629,7222208100,"2,5 % or more of nickel"
+058629,7222118100,"2,5 % or more of nickel"
+058629,7222202100,"2,5 % or more of nickel"
+058630,7222309700,Other
+058630,7222202900,"Less than 2,5 % of nickel"
+058630,7222203100,"2,5 % or more of nickel"
+058630,7222208100,"2,5 % or more of nickel"
+058630,7222208900,"Less than 2,5 % of nickel"
+058630,7222405000,Not further worked than cold-formed or cold-finished
+058630,7222201100,"2,5 % or more of nickel"
+058630,7222202100,"2,5 % or more of nickel"
+058630,7222118900,"Less than 2,5 % of nickel"
+058630,7222203900,"Less than 2,5 % of nickel"
+058630,7222201900,"Less than 2,5 % of nickel"
+058630,7222111900,"Less than 2,5 % of nickel"
+058630,7222118100,"2,5 % or more of nickel"
+058630,7222111100,"2,5 % or more of nickel"
+058630,7222305100,"2,5 % or more of nickel"
+058631,7221001000,"Containing by weight 2,5 % or more of nickel"
+058631,7221009000,"Containing by weight less than 2,5 % of nickel"
+058632,7221001000,"Containing by weight 2,5 % or more of nickel"
+058632,7221009000,"Containing by weight less than 2,5 % of nickel"
+058633,7221001000,"Containing by weight 2,5 % or more of nickel"
+058633,7221009000,"Containing by weight less than 2,5 % of nickel"
+058634,7213200000,"Other, of free-cutting steel"
+058634,7213100000,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058634,7213914900,"Containing by weight more than 0,06 % but less than 0,25 % of carbon"
+058634,7227901000,"Containing by weight 0,0008 % or more of boron with any other element less than the minimum content referred to in note 1(f) to this chapter"
+058634,7213914100,"Containing by weight 0,06 % or less of carbon"
+058634,7213919000,"Containing by weight more than 0,75 % of carbon"
+058634,7213917000,"Containing by weight 0,25 % or more but not more than 0,75 % of carbon"
+058634,7213991000,"Containing by weight less than 0,25 % of carbon"
+058634,7213912000,Of a type used for tyre cord
+058634,7213999000,"Containing by weight 0,25 % or more of carbon"
+058634,7227909500,Other
+058634,7227905000,"Containing by weight 0,9 % or more but not more than 1,15 % of carbon, 0,5 % or more but not more than 2 % of chromium and, if present, not more than 0,5 % of molybdenum"
+058634,7213911000,Of a type used for concrete reinforcement
+058635,7213999000,"Containing by weight 0,25 % or more of carbon"
+058635,7213919000,"Containing by weight more than 0,75 % of carbon"
+058635,7213991000,"Containing by weight less than 0,25 % of carbon"
+058635,7227909500,Other
+058635,7213200000,"Other, of free-cutting steel"
+058635,7213911000,Of a type used for concrete reinforcement
+058635,7213917000,"Containing by weight 0,25 % or more but not more than 0,75 % of carbon"
+058635,7213914900,"Containing by weight more than 0,06 % but less than 0,25 % of carbon"
+058635,7227901000,"Containing by weight 0,0008 % or more of boron with any other element less than the minimum content referred to in note 1(f) to this chapter"
+058635,7213912000,Of a type used for tyre cord
+058635,7213914100,"Containing by weight 0,06 % or less of carbon"
+058635,7227905000,"Containing by weight 0,9 % or more but not more than 1,15 % of carbon, 0,5 % or more but not more than 2 % of chromium and, if present, not more than 0,5 % of molybdenum"
+058635,7213100000,"Containing indentations, ribs, grooves or other deformations produced during the rolling process"
+058673,7208540000,Of a thickness of less than 3 mm
+058673,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058673,7208270000,Of a thickness of less than 3 mm
+058673,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058673,7226919100,"Of a thickness of 4,75 mm or more"
+058673,7208390000,Of a thickness of less than 3 mm
+058673,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058673,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058673,7208529900,Less than 2 050 mm
+058673,7225303000,Of high-speed steel
+058673,7208250000,"Of a thickness of 4,75 mm or more"
+058673,7208360000,Of a thickness exceeding 10 mm
+058673,7211140000,"Other, of a thickness of 4,75 mm or more"
+058673,7212600000,Clad
+058673,7226912000,Of tool steel
+058673,7211190000,Other
+058673,7225191000,Hot-rolled
+058673,7225401500,Of high-speed steel
+058673,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058673,7225409000,"Of a thickness of less than 4,75 mm"
+058673,7226191000,Not further worked than hot-rolled
+058673,7226919900,"Of a thickness of less than 4,75 mm"
+058673,7208539000,Other
+058673,7225301000,Of tool steel
+058673,7225309000,Other
+058673,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058673,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058673,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058674,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058674,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058674,7225303000,Of high-speed steel
+058674,7208539000,Other
+058674,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058674,7208360000,Of a thickness exceeding 10 mm
+058674,7226919100,"Of a thickness of 4,75 mm or more"
+058674,7225309000,Other
+058674,7208540000,Of a thickness of less than 3 mm
+058674,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058674,7208250000,"Of a thickness of 4,75 mm or more"
+058674,7212600000,Clad
+058674,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058674,7225401500,Of high-speed steel
+058674,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058674,7211190000,Other
+058674,7226912000,Of tool steel
+058674,7225409000,"Of a thickness of less than 4,75 mm"
+058674,7208390000,Of a thickness of less than 3 mm
+058674,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058674,7226919900,"Of a thickness of less than 4,75 mm"
+058674,7226191000,Not further worked than hot-rolled
+058674,7208270000,Of a thickness of less than 3 mm
+058674,7211140000,"Other, of a thickness of 4,75 mm or more"
+058674,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058674,7225191000,Hot-rolled
+058674,7208529900,Less than 2 050 mm
+058674,7225301000,Of tool steel
+058675,7208370000,"Of a thickness of 4,75 mm or more but not exceeding 10 mm"
+058675,7208540000,Of a thickness of less than 3 mm
+058675,7226191000,Not further worked than hot-rolled
+058675,7211190000,Other
+058675,7212600000,Clad
+058675,7208250000,"Of a thickness of 4,75 mm or more"
+058675,7208531000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm and of a thickness of 4 mm or more"
+058675,7226912000,Of tool steel
+058675,7225191000,Hot-rolled
+058675,7208360000,Of a thickness exceeding 10 mm
+058675,7211140000,"Other, of a thickness of 4,75 mm or more"
+058675,7208390000,Of a thickness of less than 3 mm
+058675,7208100000,"In coils, not further worked than hot-rolled, with patterns in relief"
+058675,7208260000,"Of a thickness of 3 mm or more but less than 4,75 mm"
+058675,7208270000,Of a thickness of less than 3 mm
+058675,7225401500,Of high-speed steel
+058675,7208529900,Less than 2 050 mm
+058675,7225301000,Of tool steel
+058675,7208400000,"Not in coils, not further worked than hot-rolled, with patterns in relief"
+058675,7226919900,"Of a thickness of less than 4,75 mm"
+058675,7208539000,Other
+058675,7226919100,"Of a thickness of 4,75 mm or more"
+058675,7225309000,Other
+058675,7225409000,"Of a thickness of less than 4,75 mm"
+058675,7225303000,Of high-speed steel
+058675,7211130000,"Rolled on four faces or in a closed box pass, of a width exceeding 150 mm and a thickness of not less than 4 mm, not in coils and without patterns in relief"
+058675,7208521000,"Rolled on four faces or in a closed box pass, of a width not exceeding 1 250 mm"
+058675,7208380000,"Of a thickness of 3 mm or more but less than 4,75 mm"
